@@ -1,0 +1,35 @@
+Este proyecto es la solución del plan de mejoramiento del aprendiz A11, ficha 3239137, dominio av-equipment.
+
+# av-equipment — Préstamo de equipos audiovisuales
+
+Sistema para que un almacén de medios audiovisuales de una universidad lleve su catálogo de equipos, sus docentes y sus
+préstamos, y vea qué equipos se solicitan más. Desarrollado con **SDD** (desarrollo guiado por especificación): primero los
+documentos de `docs/`, después el código.
+
+## Stack
+
+| Parte | Tecnología |
+|---|---|
+| `app/` | Frontend **React** |
+| `api/` | Backend **PHP + Laravel** (arquitectura hexagonal) |
+| `infra/` | **PostgreSQL** + contenedores (`docker compose`) |
+| `tool/` | Sembrador de datos de demostración, **por la API** |
+| `page/` | Sitio público estático de presentación |
+| `docs/` | La especificación (constitución, spec, plan, arquitectura, modelo de datos, contrato, tareas y ADR) |
+
+## Documentación (leer en este orden)
+
+1. [`docs/constitution.md`](docs/constitution.md) — principios innegociables y cómo se verifican.
+2. [`docs/spec.md`](docs/spec.md) — actores, alcance, 10 historias de usuario, reglas de negocio y requisitos no funcionales.
+3. [`docs/data-model.md`](docs/data-model.md) — el único sitio donde vive el modelo de datos. *(en construcción)*
+4. [`docs/api-contract.md`](docs/api-contract.md) — el contrato HTTP. *(en construcción)*
+5. [`docs/architecture.md`](docs/architecture.md) — capas, agregados y flujos. *(en construcción)*
+6. [`docs/plan.md`](docs/plan.md) — decisiones técnicas y estrategia de pruebas. *(en construcción)*
+7. [`docs/tasks.md`](docs/tasks.md) — las 23 tareas con su evidencia. *(en construcción)*
+8. [`docs/adr/`](docs/adr/) — decisiones de arquitectura (propiedad del esquema, concurrencia, baja lógica, reporte congelado).
+
+## Cómo se levanta
+
+> En construcción. Al terminar: `docker compose up` desde `infra/` levanta base vacía, API y frontend con un solo comando;
+> las migraciones crean el esquema y siembran las cinco categorías; el sembrador de `tool/` carga datos de demostración por la
+> API.
