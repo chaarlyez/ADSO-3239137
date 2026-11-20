@@ -21,12 +21,16 @@ documentos de `docs/`, después el código.
 
 1. [`docs/constitution.md`](docs/constitution.md) — principios innegociables y cómo se verifican.
 2. [`docs/spec.md`](docs/spec.md) — actores, alcance, 10 historias de usuario, reglas de negocio y requisitos no funcionales.
-3. [`docs/data-model.md`](docs/data-model.md) — el único sitio donde vive el modelo de datos. *(en construcción)*
-4. [`docs/api-contract.md`](docs/api-contract.md) — el contrato HTTP. *(en construcción)*
-5. [`docs/architecture.md`](docs/architecture.md) — capas, agregados y flujos. *(en construcción)*
+3. [`docs/data-model.md`](docs/data-model.md) — el único sitio donde vive el modelo de datos.
+4. [`docs/api-contract.md`](docs/api-contract.md) — el contrato HTTP.
+5. [`docs/architecture.md`](docs/architecture.md) — capas, agregados y flujos.
 6. [`docs/plan.md`](docs/plan.md) — decisiones técnicas y estrategia de pruebas. *(en construcción)*
 7. [`docs/tasks.md`](docs/tasks.md) — las 23 tareas con su evidencia. *(en construcción)*
-8. [`docs/adr/`](docs/adr/) — decisiones de arquitectura (propiedad del esquema, concurrencia, baja lógica, reporte congelado).
+8. [`docs/adr/`](docs/adr/) — decisiones de arquitectura:
+   [ADR-001](docs/adr/adr-001-propiedad-del-esquema.md) propiedad del esquema ·
+   [ADR-002](docs/adr/adr-002-concurrencia-y-ultima-unidad.md) concurrencia y última unidad ·
+   [ADR-003](docs/adr/adr-003-baja-logica.md) baja lógica ·
+   [ADR-004](docs/adr/adr-004-reporte-agregado-y-congelado.md) reporte congelado.
 
 ## Cómo se levanta
 
