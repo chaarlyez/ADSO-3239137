@@ -1,0 +1,37 @@
+<?php
+
+return [
+
+    'name' => env('APP_NAME', 'av-equipment'),
+
+    'env' => env('APP_ENV', 'production'),
+
+    'debug' => (bool) env('APP_DEBUG', false),
+
+    'url' => env('APP_URL', 'http://localhost'),
+
+    // Todas las fechas son instantes UTC (RN-6).
+    'timezone' => 'UTC',
+
+    'locale' => 'es',
+
+    'fallback_locale' => 'en',
+
+    'faker_locale' => 'es_ES',
+
+    'cipher' => 'AES-256-CBC',
+
+    'key' => env('APP_KEY'),
+
+    'previous_keys' => [
+        ...array_filter(
+            explode(',', env('APP_PREVIOUS_KEYS', ''))
+        ),
+    ],
+
+    'maintenance' => [
+        'driver' => env('APP_MAINTENANCE_DRIVER', 'file'),
+        'store' => env('APP_MAINTENANCE_STORE', 'database'),
+    ],
+
+];
