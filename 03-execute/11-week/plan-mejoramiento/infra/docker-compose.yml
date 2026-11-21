@@ -1,0 +1,68 @@
+# Orquestación de av-equipment. Un solo `docker compose up --build` levanta todo (RNF-5).
+# La base arranca VACÍA: ningún DDL vive aquí (constitución, Art. V). El esquema lo crean
+# las migraciones de ../api con `php artisan migrate`.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DB_DATABASE}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data   # solo datos; NINGÚN script de init con CREATE TABLE
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME} -d ${DB_DATABASE}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ../api
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV}
+      APP_KEY: ${APP_KEY}
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: ${DB_DATABASE}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - photos:/var/www/html/storage/app/photos   # claves opacas de fotos (CA-03.4)
+    expose:
+      - "9000"
+
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${API_PORT:-8080}:80"
+    depends_on:
+      - api
+
+  app:
+    build:
+      context: ../app
+      dockerfile: Dockerfile
+    environment:
+      VITE_API_BASE: ${VITE_API_BASE:-http://localhost:8080/api}
+    ports:
+      - "${APP_PORT:-5173}:5173"
+    depends_on:
+      - web
+
+volumes:
+  db_data:
+  photos:
