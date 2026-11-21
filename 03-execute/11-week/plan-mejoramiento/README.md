@@ -24,8 +24,8 @@ documentos de `docs/`, después el código.
 3. [`docs/data-model.md`](docs/data-model.md) — el único sitio donde vive el modelo de datos.
 4. [`docs/api-contract.md`](docs/api-contract.md) — el contrato HTTP.
 5. [`docs/architecture.md`](docs/architecture.md) — capas, agregados y flujos.
-6. [`docs/plan.md`](docs/plan.md) — decisiones técnicas y estrategia de pruebas. *(en construcción)*
-7. [`docs/tasks.md`](docs/tasks.md) — las 23 tareas con su evidencia. *(en construcción)*
+6. [`docs/plan.md`](docs/plan.md) — herramientas, versiones, estrategia de pruebas (23 archivos) y calendario.
+7. [`docs/tasks.md`](docs/tasks.md) — las 23 tareas con su evidencia y estado.
 8. [`docs/adr/`](docs/adr/) — decisiones de arquitectura:
    [ADR-001](docs/adr/adr-001-propiedad-del-esquema.md) propiedad del esquema ·
    [ADR-002](docs/adr/adr-002-concurrencia-y-ultima-unidad.md) concurrencia y última unidad ·
@@ -34,6 +34,14 @@ documentos de `docs/`, después el código.
 
 ## Cómo se levanta
 
-> En construcción. Al terminar: `docker compose up` desde `infra/` levanta base vacía, API y frontend con un solo comando;
-> las migraciones crean el esquema y siembran las cinco categorías; el sembrador de `tool/` carga datos de demostración por la
-> API.
+Todo corre en contenedores; la máquina no necesita PHP, Composer, Node ni PostgreSQL. Desde [`infra/`](infra):
+
+```bash
+cp .env.example .env            # configurar (sin versionar el .env real)
+docker compose up --build       # base VACÍA + API + frontend, un solo comando
+docker compose exec api php artisan migrate   # crea el esquema y siembra las 5 categorías
+docker compose exec api php artisan test      # las 23 pruebas
+```
+
+La base arranca **vacía** (Art. V): el esquema entero lo crean las migraciones de [`api/`](api); `infra/` no contiene DDL. El
+sembrador de [`tool/`](tool) carga datos de demostración **por la API**. Detalle completo en [`infra/README.md`](infra/README.md).
