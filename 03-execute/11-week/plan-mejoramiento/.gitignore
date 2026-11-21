@@ -1,0 +1,20 @@
+# Secretos: el .env real nunca entra al repo (constitución, Art. IX). Solo se versiona .env.example.
+.env
+**/.env
+
+# Dependencias y artefactos de build (los reconstruye Docker)
+api/vendor/
+app/node_modules/
+app/dist/
+page/node_modules/
+tool/vendor/
+tool/node_modules/
+
+# Almacenamiento y caché de Laravel en ejecución
+api/storage/app/photos/*
+!api/storage/app/photos/.gitkeep
+api/storage/logs/*.log
+api/storage/framework/cache/*
+api/storage/framework/sessions/*
+api/storage/framework/views/*
+api/bootstrap/cache/*.php
