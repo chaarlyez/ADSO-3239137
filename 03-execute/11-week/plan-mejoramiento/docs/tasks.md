@@ -39,7 +39,7 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 | # | Tarea | Evidencia | Estado |
 |---|---|---|---|
 | T-12 | Dominio puro (entidades, enums, VOs) | `app/Domain/*` sin `Illuminate`; pruebas `Unit/*` (T-01…06 del plan) | ✅ |
-| T-13 | Puertos de aplicación | `app/Application/Port/*` (interfaces pequeñas, ISP) | ⏳ |
+| T-13 | Puertos de aplicación | `app/Application/Port/*` (interfaces pequeñas, ISP) | ✅ |
 | T-14 | Préstamo (caso crítico) | `LendEquipmentService` + `LendEquipmentServiceTest`: atómico, 2 sin devolver, sin vencidos (CA-06.3…06.5) | ⏳ |
 | T-15 | Devolución | `ReturnLineService` + `ReturnLineServiceTest`: no suma dos veces (CA-07.2) | ⏳ |
 | T-16 | Catálogo, docentes, usuarios, sesión | Servicios + pruebas de aplicación (HU-02, 03, 05, 01) | ⏳ |
@@ -78,5 +78,6 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 | HU-09 Vencidos | T-17, T-18 |
 | HU-10 Reporte | T-17, T-18, T-20 |
 
-Al 24 nov 2026: **12 de 23 tareas** cerradas (toda la especificación, la infraestructura, la base de datos del backend y el
-**dominio puro** con sus 6 pruebas unitarias). El resto sigue el calendario de [`plan.md`](plan.md) §4.
+Al 24 nov 2026: **13 de 23 tareas** cerradas (toda la especificación, la infraestructura, la base de datos del backend, el
+**dominio puro** con sus 6 pruebas unitarias y los **puertos de aplicación**). El resto sigue el calendario de
+[`plan.md`](plan.md) §4.
