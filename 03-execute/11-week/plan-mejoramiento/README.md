@@ -37,11 +37,36 @@ documentos de `docs/`, después el código.
 Todo corre en contenedores; la máquina no necesita PHP, Composer, Node ni PostgreSQL. Desde [`infra/`](infra):
 
 ```bash
-cp .env.example .env            # configurar (sin versionar el .env real)
-docker compose up --build       # base VACÍA + API + frontend, un solo comando
-docker compose exec api php artisan migrate   # crea el esquema y siembra las 5 categorías
-docker compose exec api php artisan test      # las 23 pruebas
+cp .env.example .env                          # configurar (sin versionar el .env real)
+docker compose up --build                     # base VACÍA + API + Nginx + frontend, un solo comando
+docker compose run --rm api php artisan migrate --force          # crea el esquema y siembra las 5 categorías
+docker compose run --rm api php artisan app:provision-admin      # crea el administrador inicial (desde el .env)
+```
+
+Luego:
+
+- **App (React):** <http://localhost:5173>
+- **API:** <http://localhost:8080/api/health>
+
+Para cargar datos de demostración **por la API** (docentes, equipos y préstamos de ejemplo), desde [`tool/`](tool):
+
+```bash
+node seed.mjs                                  # usa API_BASE, ADMIN_USER y ADMIN_PASS (valores por defecto del dev)
+```
+
+### Pruebas y calidad
+
+```bash
+docker compose up -d db
+docker compose run --rm -v "$PWD/../api:/var/www/html" api php artisan test   # 99 pruebas, 23 archivos
+docker compose run --rm -v "$PWD/../api:/var/www/html" api vendor/bin/deptrac  # 0 violaciones de capa
 ```
 
 La base arranca **vacía** (Art. V): el esquema entero lo crean las migraciones de [`api/`](api); `infra/` no contiene DDL. El
-sembrador de [`tool/`](tool) carga datos de demostración **por la API**. Detalle completo en [`infra/README.md`](infra/README.md).
+sembrador de [`tool/`](tool) carga datos de demostración **por la API**, nunca escribiendo en la base. Detalle completo en
+[`infra/README.md`](infra/README.md).
+
+## Estado
+
+Backend completo y verificado contra PostgreSQL real (**99 pruebas en 23 archivos**, Deptrac sin violaciones), frontend React
+con las 10 historias de usuario y sembrador por la API. Las 23 tareas del plan están cerradas; ver [`docs/tasks.md`](docs/tasks.md).

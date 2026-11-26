@@ -58,8 +58,8 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 
 | # | Tarea | Evidencia | Estado |
 |---|---|---|---|
-| T-22 | Frontend React y sembrador | `app/` (sesión, catálogo, préstamos, devoluciones, vencidos, reporte); `tool/` siembra **por la API** | ⏳ |
-| T-23 | Sitio público y cierre | `page/` estático; `README` raíz; PDF A11; repaso de la sustentación | ⏳ |
+| T-22 | Frontend React y sembrador | `app/` React+Vite (sesión, catálogo, préstamos, devoluciones, vencidos, reporte) con su Dockerfile; `tool/seed.mjs` siembra **por la API** | ✅ |
+| T-23 | Sitio público y cierre | `page/` estático de presentación; `README` raíz actualizado; PDF A11 (`Llamado-Atencion1-A11.pdf`); repaso de la sustentación | ✅ |
 
 ---
 
@@ -78,10 +78,12 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 | HU-09 Vencidos | T-17, T-18 |
 | HU-10 Reporte | T-17, T-18, T-20 |
 
-Al 25 nov 2026: **21 de 23 tareas** cerradas. Está completo y verificado **todo el backend**: la especificación, la
-infraestructura, la base de datos, el **dominio puro**, la **capa de aplicación** (14 servicios) y ahora la **entrega HTTP**
+Al 26 nov 2026: **23 de 23 tareas** cerradas. Está completo y verificado **todo el backend**: la especificación, la
+infraestructura, la base de datos, el **dominio puro**, la **capa de aplicación** (14 servicios), la **entrega HTTP**
 (adaptadores Eloquent/JWT/Argon2id, proveedor de composición, controladores y rutas del contrato, middleware de token/rol y
 manejador del cuerpo de error único) y la **verificación** (concurrencia de la última unidad, congelado del reporte, Deptrac y
 pruebas de arquitectura). **La suite completa pasa: 99 pruebas (238 assertions), 23 archivos de prueba**, corridas contra
-PostgreSQL real; **Deptrac: 0 violaciones**. Faltan solo T-22 (frontend React + sembrador `tool/`) y T-23 (sitio `page/`,
-README raíz y PDF A11). El resto sigue el calendario de [`plan.md`](plan.md) §4.
+PostgreSQL real; **Deptrac: 0 violaciones**. El **frontend React** (`app/`) cubre las 10 historias de usuario y se verificó en
+el navegador contra la API viva (login, catálogo, préstamo, devolución y reporte); el **sembrador** (`tool/seed.mjs`) carga
+docentes, equipos y préstamos por la API; el **sitio público** (`page/`) presenta el sistema y el **README** raíz explica cómo
+levantarlo. El proyecto está terminado según el calendario de [`plan.md`](plan.md) §4.
