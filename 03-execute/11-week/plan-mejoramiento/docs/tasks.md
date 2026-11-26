@@ -49,10 +49,10 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 
 | # | Tarea | Evidencia | Estado |
 |---|---|---|---|
-| T-18 | Controladores y rutas | `app/Infrastructure/Http/*`, `routes/api.php` según el contrato | ⏳ |
-| T-19 | Seguridad y errores transversales | Middleware de token/rol (CA-01.3) y manejador global del cuerpo único (RNF-4); ningún `password` en logs (RNF-3) | ⏳ |
-| T-20 | Concurrencia y congelado | `ConcurrencyLastUnitTest` (RNF-2), `FrozenReportTest` (Art. VIII) | ⏳ |
-| T-21 | Arquitectura verificada | `deptrac.yaml` + `Architecture/*`: las flechas apuntan hacia adentro (A-1…A-3) | ⏳ |
+| T-18 | Controladores y rutas | `app/Infrastructure/Http/*`, `routes/api.php` según el contrato | ✅ |
+| T-19 | Seguridad y errores transversales | Middleware de token/rol (CA-01.3) y manejador global del cuerpo único (RNF-4); ningún `password` en logs (RNF-3) | ✅ |
+| T-20 | Concurrencia y congelado | `ConcurrencyLastUnitTest` (RNF-2), `FrozenReportTest` (Art. VIII) | ✅ |
+| T-21 | Arquitectura verificada | `deptrac.yaml` + `Architecture/*`: las flechas apuntan hacia adentro (A-1…A-3) | ✅ |
 
 ## F. Frontend, sitio y sembrador
 
@@ -78,8 +78,10 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 | HU-09 Vencidos | T-17, T-18 |
 | HU-10 Reporte | T-17, T-18, T-20 |
 
-Al 25 nov 2026: **17 de 23 tareas** cerradas. Además de la especificación, la infraestructura, la base de datos del backend, el
-**dominio puro** (6 pruebas unitarias) y los **puertos de aplicación**, está completa la **capa de aplicación**: los catorce
-servicios de caso de uso (sesión, usuarios, catálogo, docentes, préstamo, devolución y reportes) con sus **7 pruebas de
-aplicación** sobre dobles en memoria de los puertos (31 casos). Faltan la entrega HTTP y la verificación (T-18…T-21) y el
-frontend, el sitio y el sembrador (T-22, T-23). El resto sigue el calendario de [`plan.md`](plan.md) §4.
+Al 25 nov 2026: **21 de 23 tareas** cerradas. Está completo y verificado **todo el backend**: la especificación, la
+infraestructura, la base de datos, el **dominio puro**, la **capa de aplicación** (14 servicios) y ahora la **entrega HTTP**
+(adaptadores Eloquent/JWT/Argon2id, proveedor de composición, controladores y rutas del contrato, middleware de token/rol y
+manejador del cuerpo de error único) y la **verificación** (concurrencia de la última unidad, congelado del reporte, Deptrac y
+pruebas de arquitectura). **La suite completa pasa: 99 pruebas (238 assertions), 23 archivos de prueba**, corridas contra
+PostgreSQL real; **Deptrac: 0 violaciones**. Faltan solo T-22 (frontend React + sembrador `tool/`) y T-23 (sitio `page/`,
+README raíz y PDF A11). El resto sigue el calendario de [`plan.md`](plan.md) §4.
