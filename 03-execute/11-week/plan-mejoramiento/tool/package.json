@@ -1,0 +1,10 @@
+{
+  "name": "av-equipment-seed",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sembrador de datos de demostración de av-equipment. Carga todo por la API (nunca escribe en la base).",
+  "scripts": {
+    "seed": "node seed.mjs"
+  }
+}
