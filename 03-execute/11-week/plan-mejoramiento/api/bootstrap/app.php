@@ -21,6 +21,13 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Las excepciones de negocio son resultados esperados (409, 422, 404…), no fallos del
+        // sistema: no se registran en el log, solo se traducen al cuerpo de error (RNF-4).
+        $exceptions->dontReport([
+            \App\Application\Exception\ApplicationException::class,
+            \App\Domain\Shared\DomainException::class,
+        ]);
+
         // Manejador global: toda excepción sale con el cuerpo de error único del contrato
         // (RNF-4, §2). Es el único sitio que decide el código HTTP (tarea T-19).
         $exceptions->render(function (\Throwable $e, $request) {

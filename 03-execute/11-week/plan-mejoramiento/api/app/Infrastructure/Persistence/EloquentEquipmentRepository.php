@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Persistence;
 
+use App\Application\Exception\ConflictException;
 use App\Application\Port\EquipmentRepository;
 use App\Application\Query\Paginated;
 use App\Domain\Catalog\Equipment;
 use App\Domain\Catalog\Reference;
 use App\Infrastructure\Persistence\Eloquent\EquipmentModel;
 use Illuminate\Contracts\Database\Query\Builder;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -33,7 +35,13 @@ final class EloquentEquipmentRepository implements EquipmentRepository
         $model->available_units = $equipment->availableUnits();
         $model->photo_key = $equipment->photoKey();
         $model->deleted_at = $equipment->deletedAt();
-        $model->save();
+
+        try {
+            $model->save();
+        } catch (UniqueConstraintViolationException) {
+            // El índice parcial impide dos referencias iguales entre equipos activos (CA-03.2).
+            throw new ConflictException('Ya existe un equipo activo con esa referencia.');
+        }
 
         return $this->toDomain($model);
     }
