@@ -1,5 +1,8 @@
 <?php
 
+use App\Infrastructure\Http\Middleware\AuthenticateToken;
+use App\Infrastructure\Http\Middleware\EnsureRole;
+use App\Infrastructure\Http\Support\ErrorResponder;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,9 +14,20 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->api(prepend: []);
+        // Alias de los middleware de seguridad (architecture §7, CA-01.3).
+        $middleware->alias([
+            'auth.token' => AuthenticateToken::class,
+            'role' => EnsureRole::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // El manejador global que traduce toda excepción al cuerpo único de error
-        // (RNF-4) se registra aquí en el D6 (tarea T-19).
+        // Manejador global: toda excepción sale con el cuerpo de error único del contrato
+        // (RNF-4, §2). Es el único sitio que decide el código HTTP (tarea T-19).
+        $exceptions->render(function (\Throwable $e, $request) {
+            if ($request->is('api/*') || $request->expectsJson()) {
+                return ErrorResponder::render($e);
+            }
+
+            return null;
+        });
     })->create();
