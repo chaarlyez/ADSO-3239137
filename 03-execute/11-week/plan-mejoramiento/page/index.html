@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>av-equipment · Préstamo de equipos audiovisuales</title>
+    <meta
+      name="description"
+      content="Sistema de préstamo de equipos audiovisuales de una universidad: catálogo, préstamos con plazo, devoluciones, vencidos y reportes."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <span class="logo"><span class="logo-mark">AV</span> av-equipment</span>
+        <a class="nav-cta" href="#como-correr">Cómo correr</a>
+      </nav>
+      <div class="hero-inner">
+        <p class="kicker">Proyecto formativo · ADSO 3239137 · SENA</p>
+        <h1>Préstamo de equipos audiovisuales</h1>
+        <p class="lead">
+          Una universidad presta cámaras, micrófonos, luces, proyectores y trípodes a sus docentes.
+          Este sistema controla el catálogo, los préstamos con plazo, las devoluciones, los vencidos
+          y el reporte de los equipos más solicitados.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#historias">Ver qué hace</a>
+          <a class="btn" href="#arquitectura">Arquitectura</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section" id="historias">
+        <h2>Qué resuelve</h2>
+        <p class="section-sub">Diez historias de usuario cubren el ciclo completo de un préstamo.</p>
+        <div class="grid">
+          <article class="feature"><h3>Sesión y roles</h3><p>Administrador y auxiliar entran con usuario y contraseña. El token rige 8 horas y el rol decide qué puede hacer cada quien.</p></article>
+          <article class="feature"><h3>Catálogo</h3><p>Equipos por referencia y categoría, con unidades disponibles y totales. Búsqueda por nombre o referencia y baja lógica.</p></article>
+          <article class="feature"><h3>Docentes</h3><p>Registro por documento único. No se eliminan: quedan para la trazabilidad de los préstamos.</p></article>
+          <article class="feature"><h3>Préstamos</h3><p>De 1 a 2 equipos por préstamo, con plazo de 3 días. Descuento atómico de la última unidad y tope de 2 equipos sin devolver por docente.</p></article>
+          <article class="feature"><h3>Devoluciones</h3><p>Cada línea se devuelve una sola vez y repone su unidad. Cuando todas vuelven, el préstamo se cierra.</p></article>
+          <article class="feature"><h3>Vencidos y reporte</h3><p>Líneas vencidas ordenadas por días de retraso y reporte de equipos más solicitados en un rango, con valores congelados.</p></article>
+        </div>
+      </section>
+
+      <section class="section alt" id="arquitectura">
+        <h2>Arquitectura</h2>
+        <p class="section-sub">Arquitectura hexagonal: el dominio no depende de ningún framework.</p>
+        <div class="layers">
+          <div class="layer"><span class="layer-tag">Domain</span><p>Entidades e invariantes puros (equipo, préstamo, línea, docente). Sin Laravel ni base de datos.</p></div>
+          <div class="layer"><span class="layer-tag">Application</span><p>14 servicios de caso de uso que orquestan puertos. El préstamo es atómico y el reporte se congela.</p></div>
+          <div class="layer"><span class="layer-tag">Infrastructure</span><p>Adaptadores Eloquent/PostgreSQL, JWT, Argon2id y HTTP. La dependencia siempre apunta hacia adentro (verificado con Deptrac).</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="stack">
+        <h2>Tecnología</h2>
+        <ul class="stack">
+          <li><strong>API</strong> · PHP 8.3 + Laravel 11</li>
+          <li><strong>Base</strong> · PostgreSQL 16</li>
+          <li><strong>Frontend</strong> · React 18 + Vite 5</li>
+          <li><strong>Infra</strong> · Docker Compose + Nginx</li>
+          <li><strong>Pruebas</strong> · Pest · 99 pruebas, 23 archivos</li>
+          <li><strong>Calidad</strong> · Deptrac · 0 violaciones</li>
+        </ul>
+      </section>
+
+      <section class="section alt" id="como-correr">
+        <h2>Cómo correr</h2>
+        <p class="section-sub">Un solo comando levanta la base vacía, la API y el frontend.</p>
+        <pre class="code"><code># 1) Levantar todo
+cd infra
+docker compose up --build
+
+# 2) Crear el esquema y el administrador
+docker compose run --rm api php artisan migrate --force
+docker compose run --rm api php artisan app:provision-admin
+
+# 3) (Opcional) sembrar datos de demostración por la API
+cd ../tool && node seed.mjs
+
+# App:  http://localhost:5173
+# API:  http://localhost:8080/api/health</code></pre>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>av-equipment · Proyecto formativo ADSO 3239137 · SENA Regional Huila</p>
+    </footer>
+  </body>
+</html>
