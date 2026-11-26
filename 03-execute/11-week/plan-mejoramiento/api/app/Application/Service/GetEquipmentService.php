@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Application\Service;
+
+use App\Application\Exception\NotFoundException;
+use App\Application\Port\EquipmentRepository;
+use App\Domain\Catalog\Equipment;
+
+/**
+ * Consulta un equipo activo por id (CA-04.3). Un id inexistente o de un equipo dado de baja: 404.
+ */
+final readonly class GetEquipmentService
+{
+    public function __construct(private EquipmentRepository $equipment)
+    {
+    }
+
+    public function handle(int $equipmentId): Equipment
+    {
+        $equipment = $this->equipment->findActiveById($equipmentId);
+        if ($equipment === null) {
+            throw new NotFoundException('El equipo no existe o fue dado de baja.');
+        }
+
+        return $equipment;
+    }
+}
