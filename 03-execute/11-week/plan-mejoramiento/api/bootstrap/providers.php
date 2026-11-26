@@ -2,6 +2,6 @@
 
 return [
     App\Providers\AppServiceProvider::class,
-    // El único punto de composición (Art. III) —PortBindingsServiceProvider— se añade
-    // aquí en el D5, cuando existan los puertos y sus adaptadores.
+    // El único punto de composición (Art. III): une cada puerto con su adaptador (T-18).
+    App\Infrastructure\Composition\PortBindingsServiceProvider::class,
 ];
