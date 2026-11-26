@@ -1,0 +1,37 @@
+# Contrato de dependencias entre capas (architecture §8, Art. I–III). Las flechas apuntan hacia
+# adentro: Infrastructure → Application → Domain, nunca al revés. Se corre con:
+#   docker compose exec api vendor/bin/deptrac
+deptrac:
+  paths:
+    - ./app
+  layers:
+    - name: Domain
+      collectors:
+        - type: directory
+          value: app/Domain/.*
+    - name: Application
+      collectors:
+        - type: directory
+          value: app/Application/.*
+    - name: Infrastructure
+      collectors:
+        - type: directory
+          value: app/Infrastructure/.*
+    - name: Providers
+      collectors:
+        - type: directory
+          value: app/Providers/.*
+  ruleset:
+    # El dominio no depende de nadie: es el centro.
+    Domain: ~
+    # La aplicación solo puede mirar al dominio (define puertos, no conoce adaptadores).
+    Application:
+      - Domain
+    # La infraestructura implementa los puertos: ve aplicación y dominio.
+    Infrastructure:
+      - Domain
+      - Application
+    Providers:
+      - Domain
+      - Application
+      - Infrastructure

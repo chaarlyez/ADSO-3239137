@@ -18,3 +18,6 @@ api/storage/framework/cache/*
 api/storage/framework/sessions/*
 api/storage/framework/views/*
 api/bootstrap/cache/*.php
+
+# Caché de Deptrac (se regenera al analizar)
+api/.deptrac.cache
