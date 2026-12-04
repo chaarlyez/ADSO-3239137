@@ -11,9 +11,10 @@ use App\Infrastructure\Persistence\Eloquent\LoanLineModel;
 use App\Infrastructure\Persistence\Eloquent\LoanModel;
 
 /**
- * Adaptador Eloquent del puerto {@see LoanRepository}. Guarda la cabecera y sus líneas juntas (la
- * atomicidad la pone el {@see EloquentTransactionManager} que envuelve la operación). La marca de
- * devolución es un UPDATE condicional atómico: una línea ya devuelta no se vuelve a marcar (CA-07.2).
+ * Eloquent adapter of the {@see LoanRepository} port. It stores the header and its lines together
+ * (atomicity is provided by the {@see EloquentTransactionManager} that wraps the operation). The
+ * return mark is an atomic conditional UPDATE: an already-returned line is not marked again
+ * (CA-07.2).
  */
 final class EloquentLoanRepository implements LoanRepository
 {

@@ -13,7 +13,7 @@ use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** HU-03, HU-04 · Catálogo de equipos. Altas, cambio de total y baja lógica solo admin; lectura compartida. */
+/** HU-03, HU-04 · Equipment catalog. Create, total change and logical deletion are admin only; reading is shared. */
 final class EquipmentController
 {
     public function store(Request $request, CreateEquipmentService $create): JsonResponse

@@ -10,7 +10,7 @@ use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** HU-05 · Docentes. Crear y listar: admin y auxiliar. No hay borrado (CA-05.3). */
+/** HU-05 · Teachers. Create and list: admin and assistant. There is no deletion (CA-05.3). */
 final class TeacherController
 {
     public function store(Request $request, CreateTeacherService $create): JsonResponse

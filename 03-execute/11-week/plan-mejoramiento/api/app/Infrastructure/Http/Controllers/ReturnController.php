@@ -10,7 +10,7 @@ use App\Application\Service\ReturnLineService;
 use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 
-/** HU-07 · Devolución de una línea. Suma 1 a las disponibles; devolver dos veces es 409 (CA-07.2). */
+/** HU-07 · Return of one line. Adds 1 to the available count; returning twice is 409 (CA-07.2). */
 final class ReturnController
 {
     public function store(int $id, ReturnLineService $return, LoanRepository $loans, Clock $clock): JsonResponse

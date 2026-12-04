@@ -9,7 +9,7 @@ use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** HU-02 · Alta de auxiliares, solo admin. La clave nunca se devuelve (RNF-3). */
+/** HU-02 · Assistant registration, admin only. The password is never returned (RNF-3). */
 final class UserController
 {
     public function store(Request $request, CreateUserService $create): JsonResponse

@@ -7,8 +7,9 @@ namespace App\Infrastructure\Time;
 use App\Application\Port\Clock;
 
 /**
- * Adaptador real del puerto {@see Clock}: el «ahora» del sistema, siempre en UTC (RN-6). Es el único
- * sitio que llama al reloj del sistema; la aplicación lo recibe inyectado para poder fijarlo en pruebas.
+ * Real adapter of the {@see Clock} port: the system's "now", always in UTC (RN-6). It is the only
+ * place that calls the system clock; the application receives it injected so it can be pinned in
+ * tests.
  */
 final class SystemClock implements Clock
 {

@@ -16,10 +16,11 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Traduce **cualquier** excepción al cuerpo de error único del contrato (§2, RNF-4):
- * `{ "error": { "code", "message", "details"? } }`. `code` es estable y en inglés; `message` va en
- * español. Ninguna respuesta incluye `password` (Art. IX, RNF-3): por eso el 500 genérico no filtra
- * el mensaje interno. Es el único sitio que decide el código HTTP a partir del tipo de excepción.
+ * Maps **any** exception to the contract's single error body (§2, RNF-4):
+ * `{ "error": { "code", "message", "details"? } }`. `code` is stable and in English; `message` is
+ * in Spanish. No response includes `password` (Art. IX, RNF-3): that is why the generic 500 does not
+ * leak the internal message. It is the only place that decides the HTTP status from the exception
+ * type.
  */
 final class ErrorResponder
 {

@@ -29,14 +29,14 @@ use App\Infrastructure\Time\SystemClock;
 use Illuminate\Support\ServiceProvider;
 
 /**
- * El **único** punto de composición (architecture §3, Art. III): une cada puerto de la aplicación con
- * su adaptador de infraestructura. Fuera de aquí no se instancia infraestructura (A-3); los servicios
- * de caso de uso reciben los puertos por el contenedor sin saber qué adaptador los cumple (DIP, LSP).
- * En pruebas de aplicación se enlazan los dobles en memoria en vez de estos adaptadores.
+ * The **single** composition point (architecture §3, Art. III): it wires each application port to
+ * its infrastructure adapter. Outside here no infrastructure is instantiated (A-3); the use-case
+ * services receive the ports through the container without knowing which adapter fulfills them (DIP,
+ * LSP). In application tests the in-memory doubles are bound instead of these adapters.
  */
 final class PortBindingsServiceProvider extends ServiceProvider
 {
-    /** @var array<class-string, class-string> puerto => adaptador */
+    /** @var array<class-string, class-string> port => adapter */
     public array $bindings = [
         EquipmentRepository::class => EloquentEquipmentRepository::class,
         LoanRepository::class => EloquentLoanRepository::class,
@@ -52,7 +52,7 @@ final class PortBindingsServiceProvider extends ServiceProvider
 
     public function register(): void
     {
-        // El emisor de token necesita el secreto y la vigencia del entorno (Art. IX): se arma a mano.
+        // The token issuer needs the secret and the lifetime from the environment (Art. IX): built by hand.
         $this->app->singleton(TokenIssuer::class, function (): JwtTokenIssuer {
             /** @var \Illuminate\Contracts\Config\Repository $config */
             $config = $this->app->make('config');

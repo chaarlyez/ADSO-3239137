@@ -6,9 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Mapeo Eloquent de `loan_lines` (data-model §7). Cada línea CONGELA nombre, referencia y
- * categoría del instante del préstamo (RN-4, ADR-004); el reporte lee de aquí, no del catálogo
- * vivo. No hay columna de estado ni de días de retraso: se calculan (Art. VII).
+ * Eloquent mapping of `loan_lines` (data-model §7). Each line FREEZES the name, reference and
+ * category at the instant of the loan (RN-4, ADR-004); the report reads from here, not from the live
+ * catalog. There is no status or days-late column: they are computed (Art. VII).
  */
 class LoanLineModel extends Model
 {

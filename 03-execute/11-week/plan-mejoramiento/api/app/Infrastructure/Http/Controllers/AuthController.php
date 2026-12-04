@@ -10,7 +10,7 @@ use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** HU-01 · Sesión. `POST /api/auth/login` es público (CA-01.3). */
+/** HU-01 · Session. `POST /api/auth/login` is public (CA-01.3). */
 final class AuthController
 {
     public function login(Request $request, LoginService $login, Clock $clock): JsonResponse

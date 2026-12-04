@@ -11,10 +11,10 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Valida el token de sesión antes del controlador (CA-01.3, architecture §7). Sin `Authorization:
- * Bearer`, o con un token inválido o expirado, lanza 401. Si es válido, deja en la petición el id del
- * usuario y su rol (que salen del token, no del cuerpo) para que los controladores no confíen en nada
- * que venga del cliente.
+ * Validates the session token before the controller (CA-01.3, architecture §7). Without an
+ * `Authorization: Bearer` header, or with an invalid or expired token, it throws 401. If valid, it
+ * leaves the user id and role on the request (which come from the token, not from the body) so that
+ * controllers do not trust anything coming from the client.
  */
 final class AuthenticateToken
 {

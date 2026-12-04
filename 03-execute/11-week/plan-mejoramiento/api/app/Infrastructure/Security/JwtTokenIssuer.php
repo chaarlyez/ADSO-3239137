@@ -11,9 +11,10 @@ use Firebase\JWT\JWT;
 use Firebase\JWT\Key;
 
 /**
- * Adaptador del puerto {@see TokenIssuer} con JWT (firebase/php-jwt). El rol viaja DENTRO del token
- * firmado (architecture §7), con vigencia de 8 horas (CA-01.1). La clave de firma viene del entorno
- * (Art. IX). Un token manipulado, expirado o con rol desconocido no valida: devuelve `null` (CA-01.3).
+ * Adapter of the {@see TokenIssuer} port with JWT (firebase/php-jwt). The role travels INSIDE the
+ * signed token (architecture §7), with an 8-hour lifetime (CA-01.1). The signing key comes from the
+ * environment (Art. IX). A tampered, expired or unknown-role token does not validate: it returns
+ * `null` (CA-01.3).
  */
 final class JwtTokenIssuer implements TokenIssuer
 {

@@ -11,9 +11,9 @@ use App\Infrastructure\Persistence\Eloquent\TeacherModel;
 use Illuminate\Contracts\Database\Query\Builder;
 
 /**
- * Adaptador Eloquent del puerto {@see TeacherRepository}. Sin método de borrado: el docente no se
- * elimina (CA-05.3). La búsqueda es insensible a mayúsculas (`ilike` de PostgreSQL) sobre nombre o
- * documento, ordenada por nombre y paginada (CA-05.2).
+ * Eloquent adapter of the {@see TeacherRepository} port. No delete method: the teacher is not
+ * deleted (CA-05.3). The search is case-insensitive (PostgreSQL `ilike`) over name or document,
+ * ordered by name and paginated (CA-05.2).
  */
 final class EloquentTeacherRepository implements TeacherRepository
 {

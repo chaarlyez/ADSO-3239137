@@ -10,9 +10,10 @@ use App\Application\Report\OverdueRow;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Adaptador del puerto {@see ReportRepository}. Los dos reportes son consultas agregadas que leen de
- * las líneas de préstamo **congeladas** (RN-4, Art. VIII): por eso un periodo cerrado no cambia aunque
- * luego se renombre el equipo o su categoría (CA-10.4, ADR-004). El `GROUP BY` y el orden van en SQL.
+ * Adapter of the {@see ReportRepository} port. Both reports are aggregate queries that read from the
+ * **frozen** loan lines (RN-4, Art. VIII): that is why a closed period does not change even if the
+ * equipment or its category is later renamed (CA-10.4, ADR-004). The `GROUP BY` and the ordering go
+ * in SQL.
  */
 final class EloquentReportRepository implements ReportRepository
 {
@@ -49,7 +50,7 @@ final class EloquentReportRepository implements ReportRepository
             ->join('teachers as t', 't.id', '=', 'l.teacher_id')
             ->whereNull('ll.returned_at')
             ->where('ll.due_at', '<', $now)
-            ->orderBy('ll.due_at') // vencimiento más antiguo primero = más días de retraso primero (CA-09.2)
+            ->orderBy('ll.due_at') // oldest due date first = most days late first (CA-09.2)
             ->select(
                 'll.id',
                 'll.equipment_id',

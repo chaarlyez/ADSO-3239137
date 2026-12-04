@@ -12,8 +12,9 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * HU-06, HU-08 · Préstamos. El usuario que presta sale del token (no del cuerpo). Las reglas de negocio
- * (1–2 líneas, sin repetir equipo, tope de 2, sin vencidos, descuento atómico) las impone el servicio.
+ * HU-06, HU-08 · Loans. The lending user comes from the token (not from the body). The business
+ * rules (1–2 lines, no repeated equipment, cap of 2, no overdue items, atomic decrement) are
+ * enforced by the service.
  */
 final class LoanController
 {

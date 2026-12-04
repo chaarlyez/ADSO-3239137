@@ -14,9 +14,9 @@ use App\Domain\Teacher\Teacher;
 use App\Domain\User\User;
 
 /**
- * Convierte entidades y resultados del dominio/aplicación en los cuerpos JSON del contrato. Fechas en
- * ISO-8601 UTC (RN-6). Nunca expone `password_hash` (RNF-3). El `status` del préstamo y los días de
- * retraso se **calculan** con el instante dado (Art. VII); no se leen de ninguna columna.
+ * Converts domain/application entities and results into the contract's JSON bodies. Dates in
+ * ISO-8601 UTC (RN-6). It never exposes `password_hash` (RNF-3). The loan `status` and the days late
+ * are **computed** with the given instant (Art. VII); they are not read from any column.
  */
 final class Presenter
 {
@@ -121,7 +121,7 @@ final class Presenter
     }
 
     /**
-     * Respuesta paginada envolvente del contrato (§3): `{ data, page, size, total }`.
+     * Contract's paginated wrapper response (§3): `{ data, page, size, total }`.
      *
      * @param Paginated<object> $paginated
      * @param callable(mixed): array<string, mixed> $map

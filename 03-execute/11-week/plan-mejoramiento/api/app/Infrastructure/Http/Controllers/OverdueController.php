@@ -8,7 +8,7 @@ use App\Application\Service\OverdueReportService;
 use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 
-/** HU-09 · Vencidos. Líneas sin devolver con vencimiento pasado, más días de retraso primero. */
+/** HU-09 · Overdue. Unreturned lines with a passed due date, most days late first. */
 final class OverdueController
 {
     public function index(OverdueReportService $service): JsonResponse

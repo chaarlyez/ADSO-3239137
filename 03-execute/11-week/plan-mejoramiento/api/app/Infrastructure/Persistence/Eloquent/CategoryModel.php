@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Mapeo Eloquent de `categories` (data-model §2). Es INFRAESTRUCTURA: el dominio no lo conoce
- * (Art. I–II). El catálogo lo siembra la migración; la API no lo crea ni lo borra.
+ * Eloquent mapping of `categories` (data-model §2). It is INFRASTRUCTURE: the domain does not know
+ * it (Art. I–II). The catalog is seeded by the migration; the API neither creates nor deletes it.
  */
 class CategoryModel extends Model
 {

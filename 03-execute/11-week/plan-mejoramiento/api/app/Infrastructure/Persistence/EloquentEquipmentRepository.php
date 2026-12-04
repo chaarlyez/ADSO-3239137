@@ -15,10 +15,10 @@ use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Adaptador Eloquent del puerto {@see EquipmentRepository}. El descuento y la devolución de una unidad
- * son UPDATE condicionales atómicos: ahí descansa la concurrencia de la última unidad (RNF-2, ADR-002).
- * El `save` se usa solo para alta, cambio de total y baja lógica, nunca en el camino caliente del
- * préstamo, que pasa por {@see decrementAvailable()}.
+ * Eloquent adapter of the {@see EquipmentRepository} port. Decrementing and returning a unit are
+ * atomic conditional UPDATEs: that is where the last-unit concurrency rests (RNF-2, ADR-002). The
+ * `save` is used only for creation, total change and logical deletion, never on the hot path of the
+ * loan, which goes through {@see decrementAvailable()}.
  */
 final class EloquentEquipmentRepository implements EquipmentRepository
 {
@@ -39,7 +39,7 @@ final class EloquentEquipmentRepository implements EquipmentRepository
         try {
             $model->save();
         } catch (UniqueConstraintViolationException) {
-            // El índice parcial impide dos referencias iguales entre equipos activos (CA-03.2).
+            // The partial index prevents two equal references among active equipment (CA-03.2).
             throw new ConflictException('Ya existe un equipo activo con esa referencia.');
         }
 
@@ -85,7 +85,7 @@ final class EloquentEquipmentRepository implements EquipmentRepository
 
     public function decrementAvailable(int $equipmentId): bool
     {
-        // UPDATE … WHERE available_units > 0: solo un prestador gana la última unidad (RNF-2).
+        // UPDATE … WHERE available_units > 0: only one borrower wins the last unit (RNF-2).
         $affected = EquipmentModel::query()
             ->whereKey($equipmentId)
             ->whereNull('deleted_at')
@@ -97,7 +97,7 @@ final class EloquentEquipmentRepository implements EquipmentRepository
 
     public function incrementAvailable(int $equipmentId): void
     {
-        // El `whereColumn` evita pasar del total; el CHECK de la base lo garantiza igual (CA-07.3).
+        // The `whereColumn` avoids exceeding the total; the database CHECK guarantees it anyway (CA-07.3).
         EquipmentModel::query()
             ->whereKey($equipmentId)
             ->whereColumn('available_units', '<', 'total_units')

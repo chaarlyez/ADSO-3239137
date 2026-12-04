@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Mapeo Eloquent de `equipment` (data-model §5). Baja LÓGICA: `deleted_at` marca inactivo pero
- * conserva el equipo para los préstamos pasados (ADR-003). `$table` explícito porque "equipment"
- * no se pluraliza.
+ * Eloquent mapping of `equipment` (data-model §5). LOGICAL deletion: `deleted_at` marks inactive but
+ * keeps the equipment for past loans (ADR-003). Explicit `$table` because "equipment" does not
+ * pluralize.
  */
 class EquipmentModel extends Model
 {
@@ -47,7 +47,7 @@ class EquipmentModel extends Model
         return $this->hasMany(LoanLineModel::class, 'equipment_id');
     }
 
-    /** Solo equipos activos (no dados de baja): el catálogo vivo (CA-04.1). */
+    /** Only active equipment (not retired): the live catalog (CA-04.1). */
     public function scopeActive($query)
     {
         return $query->whereNull('deleted_at');

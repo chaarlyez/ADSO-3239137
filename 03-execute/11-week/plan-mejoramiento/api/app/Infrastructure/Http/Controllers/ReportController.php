@@ -9,7 +9,7 @@ use App\Infrastructure\Http\Support\Presenter;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
-/** HU-10 · Reporte de más solicitados, solo admin. Rango obligatorio; invertido → 422 (CA-10.2). */
+/** HU-10 · Most-requested report, admin only. Range is required; inverted → 422 (CA-10.2). */
 final class ReportController
 {
     public function mostRequested(Request $request, MostRequestedReportService $service): JsonResponse

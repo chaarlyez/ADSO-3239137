@@ -10,9 +10,9 @@ use App\Domain\Catalog\CategoryCode;
 use App\Infrastructure\Persistence\Eloquent\CategoryModel;
 
 /**
- * Adaptador Eloquent del puerto {@see CategoryRepository}. Traduce el modelo de persistencia a la
- * entidad de dominio {@see Category}: el nombre en español se deriva del `code`, no se lee de la
- * columna, porque la única fuente del nombre es el enum del dominio (RN-4).
+ * Eloquent adapter of the {@see CategoryRepository} port. It translates the persistence model to the
+ * {@see Category} domain entity: the Spanish name is derived from the `code`, not read from the
+ * column, because the single source of the name is the domain enum (RN-4).
  */
 final class EloquentCategoryRepository implements CategoryRepository
 {

@@ -8,9 +8,9 @@ use App\Application\Port\PhotoStorage;
 use Illuminate\Support\Facades\Storage;
 
 /**
- * Adaptador del puerto {@see PhotoStorage} sobre el disco local. Guarda el binario ya validado y
- * devuelve una CLAVE OPACA (nunca una ruta ni una cadena vacía, CA-03.4). Cambiar a S3 toca solo este
- * adaptador y una línea de composición (Art. IV, OCP).
+ * Adapter of the {@see PhotoStorage} port over local disk. It stores the already-validated binary and
+ * returns an OPAQUE KEY (never a path nor an empty string, CA-03.4). Switching to S3 touches only
+ * this adapter and one composition line (Art. IV, OCP).
  */
 final class LocalPhotoStorage implements PhotoStorage
 {

@@ -8,9 +8,9 @@ use App\Application\Port\TransactionManager;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Adaptador del puerto {@see TransactionManager}: envuelve la operación en una transacción de la base
- * (architecture §5). Si la operación lanza, la transacción revierte y no queda nada a medias: así el
- * préstamo descuenta sus unidades y crea sus líneas de forma atómica (CA-06.3).
+ * Adapter of the {@see TransactionManager} port: it wraps the operation in a database transaction
+ * (architecture §5). If the operation throws, the transaction rolls back and nothing is left
+ * half-done: this way the loan decrements its units and creates its lines atomically (CA-06.3).
  */
 final class EloquentTransactionManager implements TransactionManager
 {

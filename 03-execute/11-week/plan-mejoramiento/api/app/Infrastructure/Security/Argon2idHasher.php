@@ -7,8 +7,8 @@ namespace App\Infrastructure\Security;
 use App\Application\Port\PasswordHasher;
 
 /**
- * Adaptador del puerto {@see PasswordHasher} con Argon2id del propio PHP (plan §1). La clave en claro
- * nunca se guarda ni se registra (Art. IX, RNF-3): solo se transforma en hash o se verifica.
+ * Adapter of the {@see PasswordHasher} port with PHP's own Argon2id (plan §1). The plaintext
+ * password is never stored or logged (Art. IX, RNF-3): it is only turned into a hash or verified.
  */
 final class Argon2idHasher implements PasswordHasher
 {

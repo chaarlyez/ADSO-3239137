@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Mapeo Eloquent de `users` (data-model §3). `password_hash` queda OCULTO: nunca viaja en una
- * respuesta ni se registra (Art. IX, RNF-3). `created_at` lo pone el `DEFAULT now()` de la base.
+ * Eloquent mapping of `users` (data-model §3). `password_hash` stays HIDDEN: it never travels in a
+ * response nor is it logged (Art. IX, RNF-3). `created_at` is set by the database's `DEFAULT now()`.
  */
 class UserModel extends Model
 {

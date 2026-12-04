@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Mapeo Eloquent de `loans` (data-model §6). El préstamo NO se edita ni se borra (CA-06.7). Su
- * estado (open/overdue/closed) NO es columna: se calcula desde las líneas (Art. VII).
+ * Eloquent mapping of `loans` (data-model §6). A loan is NOT edited or deleted (CA-06.7). Its status
+ * (open/overdue/closed) is NOT a column: it is computed from the lines (Art. VII).
  */
 class LoanModel extends Model
 {

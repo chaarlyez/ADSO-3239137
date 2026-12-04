@@ -10,9 +10,9 @@ use App\Domain\User\User;
 use App\Infrastructure\Persistence\Eloquent\UserModel;
 
 /**
- * Adaptador Eloquent del puerto {@see UserRepository}. El `password_hash` se lee y escribe aquí pero
- * queda oculto en la serialización del modelo (Art. IX, RNF-3). La unicidad del `username` la impone
- * la base; este adaptador no la duplica.
+ * Eloquent adapter of the {@see UserRepository} port. The `password_hash` is read and written here
+ * but stays hidden in the model's serialization (Art. IX, RNF-3). The uniqueness of the `username`
+ * is enforced by the database; this adapter does not duplicate it.
  */
 final class EloquentUserRepository implements UserRepository
 {

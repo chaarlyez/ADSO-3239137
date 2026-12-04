@@ -12,9 +12,9 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Exige un rol concreto, después de {@see AuthenticateToken} (CA-01.3). Con el rol correcto deja pasar;
- * con un rol insuficiente lanza 403. Se usa para las rutas solo-admin; las compartidas (admin y
- * auxiliar) solo exigen token.
+ * Requires a specific role, after {@see AuthenticateToken} (CA-01.3). With the correct role it lets
+ * the request through; with an insufficient role it throws 403. It is used for the admin-only
+ * routes; the shared ones (admin and assistant) only require a token.
  */
 final class EnsureRole
 {
