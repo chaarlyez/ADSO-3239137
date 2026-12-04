@@ -4,7 +4,7 @@ import { Alert, Pagination, Empty, Card } from '../components/ui.jsx';
 
 const SIZE = 10;
 
-// HU-05 · Docentes: buscar y crear. No hay baja de docentes (CA-05.3).
+// HU-05 · Teachers: search and create. There is no teacher deletion (CA-05.3).
 export default function TeachersPage() {
   const [q, setQ] = useState('');
   const [page, setPage] = useState(1);

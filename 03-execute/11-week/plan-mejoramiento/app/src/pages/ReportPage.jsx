@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { api } from '../api.js';
 import { Alert, Empty, Card } from '../components/ui.jsx';
 
-// HU-10 · Reporte de más solicitados (solo admin). Rango obligatorio; una fila por equipo,
-// con las veces prestado de mayor a menor, leída de los valores congelados (CA-10.4).
+// HU-10 · Most-requested report (admin only). Range required; one row per equipment item,
+// with the times lent from most to least, read from the frozen values (CA-10.4).
 export default function ReportPage() {
   const today = new Date().toISOString().slice(0, 10);
   const monthAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);

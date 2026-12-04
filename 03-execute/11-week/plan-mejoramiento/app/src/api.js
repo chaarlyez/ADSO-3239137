@@ -1,5 +1,5 @@
-// Cliente único de la API. Centraliza la base, el token Bearer y el cuerpo de error
-// único del contrato (api-contract.md §2): `{ error: { code, message, details } }`.
+// Single API client. It centralizes the base URL, the Bearer token and the contract's single
+// error body (api-contract.md §2): `{ error: { code, message, details } }`.
 
 const BASE = import.meta.env.VITE_API_BASE || 'http://localhost:8080/api';
 const TOKEN_KEY = 'av.token';
@@ -26,7 +26,7 @@ export function saveSession(token, role) {
     localStorage.setItem(TOKEN_KEY, token);
     localStorage.setItem(ROLE_KEY, role);
   } catch {
-    /* almacenamiento no disponible: la sesión vive solo en memoria de la página */
+    /* storage unavailable: the session lives only in the page's memory */
   }
 }
 
@@ -35,11 +35,11 @@ export function clearSession() {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(ROLE_KEY);
   } catch {
-    /* sin almacenamiento */
+    /* no storage */
   }
 }
 
-/** Error con el `code` y `details` del cuerpo único, para que la UI reaccione al tipo. */
+/** Error carrying the `code` and `details` from the single body, so the UI reacts to the type. */
 export class ApiError extends Error {
   constructor(status, code, message, details) {
     super(message || 'Error inesperado.');
@@ -97,34 +97,34 @@ async function request(method, path, { body, query } = {}) {
 }
 
 export const api = {
-  // Sesión
+  // Session
   login: (username, password) => request('POST', '/auth/login', { body: { username, password } }),
 
-  // Usuarios (admin)
+  // Users (admin)
   createUser: (payload) => request('POST', '/users', { body: payload }),
 
-  // Equipos
+  // Equipment
   listEquipment: (query) => request('GET', '/equipment', { query }),
   getEquipment: (id) => request('GET', '/equipment/' + id),
   createEquipment: (payload) => request('POST', '/equipment', { body: payload }),
   updateEquipment: (id, payload) => request('PATCH', '/equipment/' + id, { body: payload }),
   deleteEquipment: (id) => request('DELETE', '/equipment/' + id),
 
-  // Docentes
+  // Teachers
   listTeachers: (query) => request('GET', '/teachers', { query }),
   createTeacher: (payload) => request('POST', '/teachers', { body: payload }),
 
-  // Préstamos
+  // Loans
   getLoan: (id) => request('GET', '/loans/' + id),
   createLoan: (payload) => request('POST', '/loans', { body: payload }),
   returnLine: (lineId) => request('POST', '/loan-lines/' + lineId + '/return'),
 
-  // Vencidos y reporte
+  // Overdue and report
   overdue: () => request('GET', '/overdue'),
   mostRequested: (query) => request('GET', '/reports/most-requested', { query }),
 };
 
-// Catálogo cerrado de categorías (data-model §2; semilla fija de la migración).
+// Closed category catalog (data-model §2; fixed seed from the migration).
 export const CATEGORIES = [
   { id: 1, name: 'Cámaras' },
   { id: 2, name: 'Micrófonos' },

@@ -1,8 +1,8 @@
 import { createContext, useContext, useState, useCallback } from 'react';
 import { api, getToken, getRole, saveSession, clearSession } from './api.js';
 
-// Contexto de sesión: guarda el token y el rol, y expone login/logout. El rol decide
-// qué vínculos y acciones de admin se muestran (api-contract.md §1; el servidor igual valida).
+// Session context: it holds the token and the role, and exposes login/logout. The role decides
+// which admin links and actions are shown (api-contract.md §1; the server validates anyway).
 
 const AuthContext = createContext(null);
 

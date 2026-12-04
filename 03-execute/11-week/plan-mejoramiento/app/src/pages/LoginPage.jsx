@@ -3,8 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 import { Alert } from '../components/ui.jsx';
 
-// HU-01 · Entrada de sesión. El mensaje de error no revela si falló el usuario o la clave (CA-01.2):
-// se muestra el `message` que manda la API.
+// HU-01 · Sign-in screen. The error message does not reveal whether the username or the password
+// failed (CA-01.2): the `message` sent by the API is shown.
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();

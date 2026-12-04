@@ -11,7 +11,7 @@ use Tests\Support\InMemoryCategoryRepository;
 use Tests\Support\InMemoryEquipmentRepository;
 
 /**
- * HU-03 · Manage equipment (CA-03.1, CA-03.2, CA-03.3, CA-03.4). Id 1 is "Cámaras" in the seed.
+ * HU-03 · Manage equipment (CA-03.1, CA-03.2, CA-03.3, CA-03.4). Id 1 is the Cameras category in the seed.
  */
 beforeEach(function (): void {
     $this->equipment = new InMemoryEquipmentRepository();

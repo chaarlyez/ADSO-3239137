@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { api } from '../api.js';
 import { Alert, Empty, Card } from '../components/ui.jsx';
 
-// HU-09 · Vencidos: líneas sin devolver cuyo plazo ya pasó, más días de retraso primero.
+// HU-09 · Overdue: unreturned lines whose term has already passed, most days late first.
 export default function OverduePage() {
   const [rows, setRows] = useState([]);
   const [error, setError] = useState('');

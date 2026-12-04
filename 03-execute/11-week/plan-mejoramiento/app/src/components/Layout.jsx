@@ -1,8 +1,8 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 
-// Marco de la app autenticada: barra con navegación por rol y salir. El contenido de cada
-// página entra por <Outlet/>. El reporte solo aparece para admin (el servidor igual exige 403).
+// Shell of the authenticated app: a bar with role-based navigation and sign-out. The content of
+// each page enters through <Outlet/>. The report only appears for admin (the server enforces 403 anyway).
 export default function Layout() {
   const { role, isAdmin, logout } = useAuth();
   const navigate = useNavigate();

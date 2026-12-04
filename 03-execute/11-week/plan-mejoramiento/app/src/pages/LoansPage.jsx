@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { api, categoryName } from '../api.js';
 import { Alert, Empty, Card } from '../components/ui.jsx';
 
-// HU-06 crear préstamo (1–2 equipos, docente) · HU-08 ver préstamo · HU-07 devolver línea.
+// HU-06 create loan (1–2 equipment items, teacher) · HU-08 view loan · HU-07 return line.
 export default function LoansPage() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [teacher, setTeacher] = useState(null);
-  const [basket, setBasket] = useState([]); // equipos elegidos, máx 2
+  const [basket, setBasket] = useState([]); // chosen equipment, max 2
   const [loan, setLoan] = useState(null);
   const [lookupId, setLookupId] = useState('');
   const [busy, setBusy] = useState(false);
@@ -203,7 +203,7 @@ function LoanDetail({ loan, onReturn }) {
   );
 }
 
-// Buscador con lista desplegable: teclea, muestra hasta 5 resultados, elegís uno.
+// Search box with a dropdown list: type, it shows up to 5 results, you pick one.
 function Picker({ placeholder, search, render, onPick, onError }) {
   const [q, setQ] = useState('');
   const [items, setItems] = useState([]);

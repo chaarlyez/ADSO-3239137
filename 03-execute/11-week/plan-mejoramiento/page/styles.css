@@ -52,7 +52,7 @@ a { color: inherit; }
 .lead { font-size: 1.12rem; color: var(--muted); margin: 0 auto 28px; max-width: 620px; }
 .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
-/* ---------- Secciones ---------- */
+/* ---------- Sections ---------- */
 .section { max-width: 1040px; margin: 0 auto; padding: 68px 24px; }
 .section.alt { background: var(--surface); border-block: 1px solid var(--border); max-width: none; }
 .section.alt > * { max-width: 1040px; margin-inline: auto; }

@@ -5,7 +5,7 @@ import { Alert, Pagination, Empty, Card } from '../components/ui.jsx';
 
 const SIZE = 10;
 
-// HU-04 buscar/ver equipos · HU-03 (admin) crear, ajustar total y dar de baja.
+// HU-04 search/view equipment · HU-03 (admin) create, adjust total and retire.
 export default function CatalogPage() {
   const { isAdmin } = useAuth();
   const [q, setQ] = useState('');

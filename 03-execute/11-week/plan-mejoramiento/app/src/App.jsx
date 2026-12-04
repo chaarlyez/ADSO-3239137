@@ -8,7 +8,7 @@ import LoansPage from './pages/LoansPage.jsx';
 import OverduePage from './pages/OverduePage.jsx';
 import ReportPage from './pages/ReportPage.jsx';
 
-// Guarda de ruta: sin sesión manda al login; `adminOnly` exige rol admin.
+// Route guard: with no session it sends to the login; `adminOnly` requires the admin role.
 function Protected({ children, adminOnly = false }) {
   const { isAuthenticated, isAdmin } = useAuth();
   if (!isAuthenticated) return <Navigate to="/login" replace />;

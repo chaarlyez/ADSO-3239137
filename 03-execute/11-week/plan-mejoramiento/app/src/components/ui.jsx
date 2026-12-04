@@ -1,4 +1,4 @@
-// Piezas de interfaz reutilizables: aviso, paginador y estado vacío.
+// Reusable interface pieces: alert, paginator and empty state.
 
 export function Alert({ kind = 'info', children, onClose }) {
   if (!children) return null;

@@ -38,7 +38,7 @@ beforeEach(function (): void {
 
     $this->teacher = $this->teachers->save(new Teacher(null, 'Laura Gómez', '1075123456'));
 
-    // Seeds an equipment item of category 1 (Cámaras) with `total` units.
+    // Seeds an equipment item of category 1 (Cameras) with `total` units.
     $this->seedEquipment = function (string $reference, int $total): Equipment {
         return $this->equipment->save(
             Equipment::create('Cámara Sony', Reference::fromInput($reference), 1, $total)

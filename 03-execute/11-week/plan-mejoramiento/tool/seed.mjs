@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Sembrador de datos de demostración. Carga TODO **por la API** (constitución Art. V: nunca
-// escribe en la base directamente). Es idempotente ante duplicados: un 409 se trata como
-// «ya existe» y continúa. Uso:
+// Demo data seeder. It loads EVERYTHING **through the API** (constitution Art. V: it never
+// writes to the database directly). It is idempotent against duplicates: a 409 is treated as
+// "already exists" and it continues. Usage:
 //   API_BASE=http://localhost:8080/api ADMIN_USER=admin ADMIN_PASS=dev-admin-local node seed.mjs
 
 const API_BASE = process.env.API_BASE || 'http://localhost:8080/api';
@@ -37,7 +37,7 @@ async function waitForApi(retries = 30) {
       const res = await fetch(API_BASE + '/health');
       if (res.ok) return;
     } catch {
-      /* todavía no responde */
+      /* not responding yet */
     }
     process.stdout.write('.');
     await new Promise((r) => setTimeout(r, 2000));
@@ -52,7 +52,7 @@ async function login() {
   console.log(`\n✓ Sesión admin (expira ${data.expiresAt}).`);
 }
 
-// Crea un recurso y tolera el 409 (ya existe). Devuelve el cuerpo creado o null si ya existía.
+// Creates a resource and tolerates the 409 (already exists). Returns the created body or null if it already existed.
 async function create(label, path, payload) {
   const { status, data } = await call('POST', path, payload);
   if (status === 201) {
@@ -110,7 +110,7 @@ async function main() {
     if (created) equipmentIds.push(created.id);
   }
 
-  // Si ya existían (re-ejecución), recuperamos ids por la API para poder prestar.
+  // If they already existed (re-run), we fetch ids through the API so we can lend.
   if (teacherIds.length === 0 || equipmentIds.length === 0) {
     const t = await call('GET', '/teachers?size=50');
     const e = await call('GET', '/equipment?size=50');
@@ -119,7 +119,7 @@ async function main() {
   }
 
   console.log('\nPréstamos de ejemplo (alimentan el reporte de más solicitados):');
-  // Varios préstamos del primer equipo para que encabece el reporte; respeta el tope de 2 por docente.
+  // Several loans of the first equipment item so it tops the report; it respects the cap of 2 per teacher.
   const plan = [
     { teacher: 0, equipment: [0, 3] },
     { teacher: 1, equipment: [0, 5] },
