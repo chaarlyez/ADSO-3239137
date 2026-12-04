@@ -132,7 +132,7 @@ líneas por préstamo (CA-06.1) lo valida la aplicación, no la base.
 | `equipment_category_idx` | `equipment` | BTREE (`category_id`) | Filtro por categoría (CA-04.1) |
 | `equipment_name_idx` | `equipment` | BTREE (`name`) | Orden y búsqueda por nombre (CA-04.1, RNF-1) |
 | `loan_lines_open_idx` | `loan_lines` | BTREE (`due_at`) **WHERE `returned_at IS NULL`** | Vencidos y conteo de sin devolver (HU-09) |
-| `loans_loaned_at_idx` | `loans` | BTREE (`loaned_at`) | Listado y reporte por rango (CA-08.2, HU-10) |
+| `loans_loaned_at_idx` | `loans` | BTREE (`loaned_at`) | Reporte por rango de fechas (HU-10) |
 
 El índice parcial de referencia es la pieza que hace que la baja lógica y la unicidad convivan: dos equipos no pueden compartir
 referencia **mientras ambos estén activos**, pero uno dado de baja ya no estorba.

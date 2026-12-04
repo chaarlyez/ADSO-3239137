@@ -1,8 +1,8 @@
 # Contrato de API — av-equipment
 
 **El único sitio donde vive el contrato HTTP.** La forma del modelo vive en [`data-model.md`](data-model.md); aquí viven las
-rutas, los códigos y los cuerpos. Base: `/api`. Todo es JSON (`Content-Type: application/json`) salvo la subida de foto
-(multipart). Las fechas viajan en ISO-8601 UTC (`2026-11-19T14:30:00Z`, RN-6).
+rutas, los códigos y los cuerpos. Base: `/api`. Todo es JSON (`Content-Type: application/json`). Las fechas viajan en
+ISO-8601 UTC (`2026-11-19T14:30:00Z`, RN-6).
 
 ---
 
@@ -87,16 +87,15 @@ Parámetros `page` (≥1, por defecto 1) y `size` (1–50, por defecto 20; **má
 - **422** → referencia fuera de 3–40 o con caracteres no válidos; `totalUnits < 1` (CA-03.3).
 
 ### `PATCH /api/equipment/{id}` · `admin`
-Actualiza nombre, referencia o total. Cambiar `totalUnits` ajusta `availableUnits` en la misma diferencia y **nunca** deja
-disponibles < 0 (CA-03.3).
+Actualiza el **total de unidades**. Cambiar `totalUnits` ajusta `availableUnits` en la misma diferencia y **nunca** deja
+disponibles < 0 (CA-03.3). (Editar nombre o referencia no está expuesto en esta entrega.)
 - **200** → equipo actualizado.
 - **422** → el ajuste dejaría disponibles negativas.
 - **404** → no existe o está dado de baja.
 
-### `POST /api/equipment/{id}/photo` · `admin` · multipart
-Campo `photo`, JPG o PNG, máx. **2 MB** (CA-03.4).
-- **200** → `{ "photoKey": "eq/7/a1b2c3.jpg" }` (clave **opaca**; la imagen se sirve aparte).
-- **422** → tipo o tamaño inválido.
+> **Foto.** El modelo guarda una clave opaca de foto (`photo_key`, §5 del modelo de datos) y la capacidad está implementada en
+> la capa de aplicación y de almacenamiento, pero **esta entrega no expone un endpoint de carga por HTTP** (fuera de alcance; ver
+> spec CA-03.4). Por eso el catálogo creado por la API tiene `photoKey: null`.
 
 ### `DELETE /api/equipment/{id}` · `admin`
 Baja **lógica** (CA-03.5).
@@ -108,7 +107,7 @@ Parámetros: `q` (texto parcial en nombre o referencia), `categoryId`, `page`, `
 (CA-04.1). Respuesta paginada (§3) con `total` (CA-04.2).
 
 ### `GET /api/equipment/{id}` · `admin` + `assistant`
-- **200** → el equipo con `availableUnits`, `totalUnits`, `category`, `photoKey`.
+- **200** → el equipo con `id`, `name`, `reference`, `categoryId`, `availableUnits`, `totalUnits`, `photoKey` y `active`.
 - **404** → inexistente o dado de baja (CA-04.3).
 
 ## 7. Docentes (HU-05)
@@ -144,9 +143,7 @@ No existe `PUT`/`PATCH`/`DELETE` de un préstamo (CA-06.7).
 ### `GET /api/loans/{id}` · `admin` + `assistant`
 - **200** → el préstamo, sus líneas y el `status` **calculado** (`open` | `overdue` | `closed`, CA-08.1).
 
-### `GET /api/loans` · `admin` + `assistant`
-Parámetros: `from`, `to` (rango de fechas), `status`, `teacherId`, `page`, `size`. Orden por fecha **descendente** (CA-08.2).
-El estado se calcula, no se filtra por una columna (CA-08.3).
+(El listado de préstamos no se expone en esta entrega; la consulta es por id. Ver spec HU-08.)
 
 ## 9. Devoluciones (HU-07)
 
@@ -186,11 +183,11 @@ luego se renombre el equipo o su categoría (CA-10.4; [ADR-004](adr/adr-004-repo
 |---|---|
 | HU-01 | `POST /auth/login`, `GET /health` |
 | HU-02 | `POST /users` |
-| HU-03 | `POST /equipment`, `PATCH /equipment/{id}`, `POST /equipment/{id}/photo`, `DELETE /equipment/{id}` |
+| HU-03 | `POST /equipment`, `PATCH /equipment/{id}`, `DELETE /equipment/{id}` |
 | HU-04 | `GET /equipment`, `GET /equipment/{id}` |
 | HU-05 | `POST /teachers`, `GET /teachers` |
 | HU-06 | `POST /loans` |
 | HU-07 | `POST /loan-lines/{id}/return` |
-| HU-08 | `GET /loans/{id}`, `GET /loans` |
+| HU-08 | `GET /loans/{id}` |
 | HU-09 | `GET /overdue` |
 | HU-10 | `GET /reports/most-requested` |

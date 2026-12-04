@@ -45,7 +45,9 @@ Como usuario quiero autenticarme para operar según mi rol.
   única entre equipos activos. Repetida: 409.
 - **CA-03.3** Total de unidades ≥ 1. Cambiar el total ajusta las disponibles en la misma diferencia y **nunca** deja
   disponibles < 0 (422).
-- **CA-03.4** Subir foto (JPG/PNG, máx. 2 MB) guarda una **clave opaca**; sin foto el campo es `null`, nunca cadena vacía.
+- **CA-03.4** El equipo admite una foto opcional guardada como **clave opaca** (`null` sin foto, nunca cadena vacía). La
+  capacidad está implementada en la capa de aplicación y de almacenamiento; la **subida por HTTP no se expone** en la API de
+  esta entrega.
 - **CA-03.5** Eliminar un equipo es **baja lógica**: deja de aparecer en el catálogo pero sigue en los préstamos pasados. Un
   equipo con préstamos abiertos no se da de baja (409).
 
@@ -76,10 +78,9 @@ Como usuario quiero autenticarme para operar según mi rol.
 - **CA-07.3** Las disponibles jamás superan el total (la base lo garantiza).
 - **CA-07.4** Cuando todas las líneas están devueltas, el préstamo figura como **cerrado**.
 
-### HU-08 · Ver un préstamo y listar préstamos
-- **CA-08.1** Consultar un préstamo trae sus líneas y su estado calculado (`open`, `overdue`, `closed`).
-- **CA-08.2** Listar por rango de fechas, estado y docente, orden por fecha descendente, paginado.
-- **CA-08.3** El estado **se calcula**, no se almacena.
+### HU-08 · Ver un préstamo
+- **CA-08.1** Consultar un préstamo por id trae sus líneas y su estado calculado (`open`, `overdue`, `closed`).
+- **CA-08.2** El estado **se calcula**, no se almacena.
 
 ### HU-09 · Equipos vencidos
 - **CA-09.1** Lista las líneas sin devolver con `due_at` anterior a ahora: equipo, docente, días de retraso.

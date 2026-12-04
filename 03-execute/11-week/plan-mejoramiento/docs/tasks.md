@@ -74,7 +74,7 @@ Estados: ✅ hecho · 🔨 en curso · ⏳ pendiente.
 | HU-05 Docentes | T-16, T-18 |
 | HU-06 Préstamo | T-14, T-18, T-20 |
 | HU-07 Devolución | T-15, T-18 |
-| HU-08 Ver/listar préstamos | T-12, T-18 |
+| HU-08 Ver un préstamo | T-12, T-18 |
 | HU-09 Vencidos | T-17, T-18 |
 | HU-10 Reporte | T-17, T-18, T-20 |
 
