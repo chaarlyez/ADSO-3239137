@@ -12,11 +12,11 @@ use App\Application\Port\LoanRepository;
 use App\Application\Port\TransactionManager;
 
 /**
- * Registra la devolución de **una** línea (HU-07). Marca `returned_at` y suma 1 a las disponibles,
- * ambas cosas en una transacción. La marca es **atómica** (CA-07.2): si la línea ya estaba devuelta,
- * {@see LoanRepository::markLineReturned()} responde que no la cambió, se lanza 409 y **nunca** se
- * suma la unidad dos veces. Cuando todas las líneas quedan devueltas, el préstamo figura cerrado
- * (CA-07.4), estado que se calcula, no se guarda.
+ * Registers the return of **one** line (HU-07). It marks `returned_at` and adds 1 to the available
+ * count, both in a transaction. The mark is **atomic** (CA-07.2): if the line was already returned,
+ * {@see LoanRepository::markLineReturned()} reports that it did not change it, a 409 is thrown and
+ * the unit is **never** added twice. When all lines are returned, the loan shows as closed
+ * (CA-07.4), a state that is computed, not stored.
  */
 final readonly class ReturnLineService
 {

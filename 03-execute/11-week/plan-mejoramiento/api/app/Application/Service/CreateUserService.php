@@ -12,10 +12,10 @@ use App\Domain\User\Role;
 use App\Domain\User\User;
 
 /**
- * Da de alta un auxiliar (HU-02, solo admin). Pedir el rol `admin` por la API se rechaza (CA-02.3):
- * el admin lo provisiona el despliegue, nunca la ejecución. El `username` se normaliza y debe ser
- * único (CA-02.2). La clave en claro solo pasa de camino al hash: nunca se guarda ni se devuelve
- * (RNF-3, Art. IX).
+ * Registers an assistant (HU-02, admin only). Requesting the `admin` role through the API is
+ * rejected (CA-02.3): the admin is provisioned by the deployment, never at runtime. The `username`
+ * is normalized and must be unique (CA-02.2). The plaintext password only passes on its way to the
+ * hash: it is never stored or returned (RNF-3, Art. IX).
  */
 final readonly class CreateUserService
 {

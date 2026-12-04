@@ -8,9 +8,9 @@ use App\Application\Port\EquipmentRepository;
 use App\Application\Query\Paginated;
 
 /**
- * Busca equipos **activos** por texto parcial en nombre o referencia y por categoría, ordenados por
- * nombre y paginados (HU-04, CA-04.1, CA-04.2). El tamaño de página se acota a 50 (RNF, contrato) y
- * la página mínima es 1; la respuesta incluye el total de coincidencias.
+ * Searches **active** equipment by partial text in name or reference and by category, ordered by
+ * name and paginated (HU-04, CA-04.1, CA-04.2). The page size is capped at 50 (RNF, contract) and
+ * the minimum page is 1; the response includes the total number of matches.
  */
 final readonly class SearchEquipmentService
 {

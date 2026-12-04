@@ -9,9 +9,9 @@ use App\Application\Port\TeacherRepository;
 use App\Domain\Teacher\Teacher;
 
 /**
- * Da de alta un docente (HU-05). Lo crean admin o auxiliar. El documento es único: repetido, 409
- * (CA-05.1). El docente es un dato, no un usuario, y **no se elimina** (CA-05.3, RN-5): por eso este
- * servicio solo crea.
+ * Registers a teacher (HU-05). Created by admin or assistant. The document is unique: if repeated,
+ * 409 (CA-05.1). The teacher is data, not a user, and is **not deleted** (CA-05.3, RN-5): that is
+ * why this service only creates.
  */
 final readonly class CreateTeacherService
 {

@@ -7,8 +7,8 @@ namespace App\Application\Result;
 use App\Domain\User\Role;
 
 /**
- * El resultado de iniciar sesión (CA-01.1): el token de 8 horas y el rol que viaja dentro de él.
- * Nunca lleva la contraseña ni su hash (RNF-3).
+ * The result of signing in (CA-01.1): the 8-hour token and the role carried inside it. It never
+ * carries the password nor its hash (RNF-3).
  */
 final readonly class Session
 {

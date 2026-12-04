@@ -12,11 +12,11 @@ use App\Domain\Catalog\Equipment;
 use App\Domain\Catalog\Reference;
 
 /**
- * Crea un equipo (HU-03, solo admin). Las unidades disponibles arrancan iguales al total (CA-03.1),
- * invariante que impone la entidad {@see Equipment}. La referencia se normaliza y valida como objeto
- * de valor (CA-03.2); su unicidad entre equipos activos la garantiza el índice parcial de la base
- * (data-model §9) y aflora como conflicto desde el adaptador. La foto opcional se guarda como clave
- * opaca (CA-03.4).
+ * Creates an equipment item (HU-03, admin only). The available units start equal to the total
+ * (CA-03.1), an invariant enforced by the {@see Equipment} entity. The reference is normalized and
+ * validated as a value object (CA-03.2); its uniqueness among active equipment is guaranteed by the
+ * database's partial index (data-model §9) and surfaces as a conflict from the adapter. The optional
+ * photo is stored as an opaque key (CA-03.4).
  */
 final readonly class CreateEquipmentService
 {

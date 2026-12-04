@@ -17,15 +17,15 @@ use App\Domain\Loan\Loan;
 use App\Domain\Loan\LoanLine;
 
 /**
- * Registra un préstamo (HU-06): el caso crítico del sistema. Coordina las reglas que cruzan
- * agregados —máximo 2 equipos sin devolver por docente (CA-06.4) y «sin vencidos para pedir»
- * (CA-06.5)— que la raíz {@see Loan} no puede ver por sí sola.
+ * Registers a loan (HU-06): the critical case of the system. It coordinates the cross-aggregate
+ * rules —a maximum of 2 unreturned items per teacher (CA-06.4) and "no overdue items to borrow"
+ * (CA-06.5)— that the {@see Loan} root cannot see on its own.
  *
- * Es **atómico** (CA-06.3): el descuento de cada unidad y el alta de la cabecera con sus líneas
- * ocurren dentro de una sola transacción; si una línea se queda sin unidades, la transacción revierte
- * y **no se registra nada**. El descuento usa el UPDATE condicional del repositorio, donde descansa
- * la concurrencia de la última unidad (RNF-2, ADR-002). Cada línea congela nombre, referencia y
- * nombre de categoría del instante del préstamo (CA-06.6, RN-4).
+ * It is **atomic** (CA-06.3): decrementing each unit and creating the header with its lines happen
+ * inside a single transaction; if one line runs out of units, the transaction rolls back and
+ * **nothing is recorded**. The decrement uses the repository's conditional UPDATE, which is where
+ * the last-unit concurrency rests (RNF-2, ADR-002). Each line freezes the name, reference and
+ * category name at the instant of the loan (CA-06.6, RN-4).
  */
 final readonly class LendEquipmentService
 {
@@ -42,7 +42,7 @@ final readonly class LendEquipmentService
     }
 
     /**
-     * @param list<int> $equipmentIds de 1 a 2 equipos distintos
+     * @param list<int> $equipmentIds 1 to 2 distinct equipment items
      */
     public function handle(int $teacherId, int $createdBy, array $equipmentIds): Loan
     {
@@ -60,12 +60,12 @@ final readonly class LendEquipmentService
 
         $now = $this->clock->now();
 
-        // CA-06.5: un docente con vencidos no pide otro hasta devolverlos (409).
+        // CA-06.5: a teacher with overdue items cannot borrow another until returning them (409).
         if ($this->loans->hasOverdueLinesForTeacher($teacherId, $now)) {
             throw new ConflictException('El docente tiene equipos vencidos; debe devolverlos antes de pedir otro.');
         }
 
-        // CA-06.4: el total sin devolver (lo ya abierto más lo que se pide) no puede pasar de 2 (422).
+        // CA-06.4: the unreturned total (already open plus what is requested) cannot exceed 2 (422).
         $open = $this->loans->countOpenLinesForTeacher($teacherId);
         if ($open + $count > self::MAX_OPEN_PER_TEACHER) {
             throw new ValidationException(
@@ -81,7 +81,7 @@ final readonly class LendEquipmentService
                     throw new NotFoundException("El equipo {$equipmentId} no existe o fue dado de baja.");
                 }
 
-                // Descuento atómico: si otro ganó la última unidad, revierte todo lo ya descontado.
+                // Atomic decrement: if someone else won the last unit, roll back everything already decremented.
                 if (!$this->equipment->decrementAvailable($equipmentId)) {
                     throw new ConflictException("No hay unidades disponibles del equipo «{$equipment->name()}».");
                 }

@@ -5,16 +5,16 @@ declare(strict_types=1);
 namespace App\Application\Query;
 
 /**
- * Una página de resultados y el total de coincidencias (CA-04.2, CA-08.2). Lo devuelven las
- * búsquedas paginadas de los repositorios; el total permite al cliente saber cuántas páginas hay.
+ * A page of results plus the total number of matches (CA-04.2, CA-08.2). Returned by the paginated
+ * searches of the repositories; the total lets the client know how many pages there are.
  *
  * @template T
  */
 final readonly class Paginated
 {
     /**
-     * @param list<T> $items elementos de esta página
-     * @param int $total total de coincidencias (todas las páginas)
+     * @param list<T> $items items on this page
+     * @param int $total total matches (across all pages)
      */
     public function __construct(
         public array $items,

@@ -9,7 +9,7 @@ use App\Application\Port\EquipmentRepository;
 use App\Domain\Catalog\Equipment;
 
 /**
- * Consulta un equipo activo por id (CA-04.3). Un id inexistente o de un equipo dado de baja: 404.
+ * Looks up an active equipment item by id (CA-04.3). A nonexistent id or one of a retired item: 404.
  */
 final readonly class GetEquipmentService
 {

@@ -8,8 +8,8 @@ use App\Application\Port\TeacherRepository;
 use App\Application\Query\Paginated;
 
 /**
- * Lista y busca docentes por nombre o documento, paginado (HU-05, CA-05.2). El tamaño de página se
- * acota a 50 y la página mínima es 1.
+ * Lists and searches teachers by name or document, paginated (HU-05, CA-05.2). The page size is
+ * capped at 50 and the minimum page is 1.
  */
 final readonly class SearchTeacherService
 {

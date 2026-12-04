@@ -7,17 +7,17 @@ namespace App\Application\Port;
 use App\Domain\Catalog\Category;
 
 /**
- * Puerto de lectura de categorías (architecture §2). El catálogo de categorías es cerrado: las
- * cinco las siembra la migración (data-model §2, §11) y la API no las crea ni borra. Solo se leen,
- * sobre todo para **congelar** el nombre de la categoría en la línea de préstamo (RN-4, Art. VIII).
+ * Read port for categories (architecture §2). The category catalog is closed: the five are seeded
+ * by the migration (data-model §2, §11) and the API neither creates nor deletes them. They are only
+ * read, above all to **freeze** the category name onto the loan line (RN-4, Art. VIII).
  */
 interface CategoryRepository
 {
-    /** La categoría con ese id, o `null` si no existe. */
+    /** The category with that id, or `null` if it does not exist. */
     public function findById(int $id): ?Category;
 
     /**
-     * Las cinco categorías sembradas, para poblar formularios y filtros (HU-03, HU-04).
+     * The five seeded categories, to populate forms and filters (HU-03, HU-04).
      *
      * @return list<Category>
      */

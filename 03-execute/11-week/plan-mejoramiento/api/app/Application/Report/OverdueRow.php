@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Application\Report;
 
 /**
- * Una fila del listado de vencidos (HU-09, CA-09.1): una línea sin devolver cuyo vencimiento ya
- * pasó, con el equipo (congelado), el docente y los días de retraso. El listado se ordena por más
- * días de retraso primero (CA-09.2); ese orden lo fija el adaptador de consulta.
+ * A row of the overdue list (HU-09, CA-09.1): an unreturned line whose due date has already passed,
+ * with the equipment (frozen), the teacher and the number of days late. The list is ordered by most
+ * days late first (CA-09.2); that ordering is set by the query adapter.
  */
 final readonly class OverdueRow
 {

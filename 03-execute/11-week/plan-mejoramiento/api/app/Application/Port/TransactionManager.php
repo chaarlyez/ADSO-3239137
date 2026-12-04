@@ -5,17 +5,16 @@ declare(strict_types=1);
 namespace App\Application\Port;
 
 /**
- * Puerto de frontera transaccional (architecture §5). El préstamo descuenta unidades y crea la
- * cabecera con sus líneas en **una sola** transacción: si algo lanza, no se registra nada
- * (CA-06.3). El adaptador real envuelve `DB::transaction`; el fake de test ejecuta la operación
- * tal cual.
+ * Transactional boundary port (architecture §5). A loan decrements units and creates the header
+ * with its lines in **a single** transaction: if anything throws, nothing is recorded (CA-06.3).
+ * The real adapter wraps `DB::transaction`; the test fake runs the operation as is.
  *
  * @template T
  */
 interface TransactionManager
 {
     /**
-     * Ejecuta la operación dentro de una transacción y devuelve su resultado; revierte si lanza.
+     * Runs the operation inside a transaction and returns its result; rolls back if it throws.
      *
      * @param callable(): T $operation
      * @return T

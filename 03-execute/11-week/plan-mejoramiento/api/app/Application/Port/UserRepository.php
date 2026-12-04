@@ -7,18 +7,18 @@ namespace App\Application\Port;
 use App\Domain\User\User;
 
 /**
- * Puerto de persistencia de usuarios (architecture §2). El `admin` lo provisiona el despliegue,
- * no la API (CA-02.3); por eso aquí solo se crean auxiliares y se lee para iniciar sesión. El
- * `username` es único; la unicidad la impone la base (data-model §9).
+ * Persistence port for users (architecture §2). The `admin` is provisioned by the deployment, not
+ * by the API (CA-02.3); that is why here only auxiliary users are created and reads serve to sign
+ * in. The `username` is unique; the uniqueness is enforced by the database (data-model §9).
  */
 interface UserRepository
 {
-    /** Crea o actualiza el usuario y lo devuelve con su id. */
+    /** Creates or updates the user and returns it with its id. */
     public function save(User $user): User;
 
-    /** El usuario con ese nombre (ya normalizado), o `null`; para iniciar sesión (CA-01.1). */
+    /** The user with that username (already normalized), or `null`; to sign in (CA-01.1). */
     public function findByUsername(string $username): ?User;
 
-    /** El usuario con ese id, o `null`. */
+    /** The user with that id, or `null`. */
     public function findById(int $id): ?User;
 }

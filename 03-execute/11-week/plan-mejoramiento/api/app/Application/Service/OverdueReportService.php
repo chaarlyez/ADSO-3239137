@@ -8,9 +8,9 @@ use App\Application\Port\Clock;
 use App\Application\Port\ReportRepository;
 
 /**
- * Lista los equipos vencidos (HU-09): líneas sin devolver cuyo vencimiento ya pasó respecto del
- * instante actual, con equipo, docente y días de retraso, ordenadas por más retraso primero
- * (CA-09.1, CA-09.2). El «ahora» viene del reloj del dominio (RN-6, UTC).
+ * Lists the overdue equipment (HU-09): unreturned lines whose due date has already passed relative
+ * to the current instant, with equipment, teacher and days late, ordered by most days late first
+ * (CA-09.1, CA-09.2). "Now" comes from the domain clock (RN-6, UTC).
  */
 final readonly class OverdueReportService
 {

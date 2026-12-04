@@ -8,15 +8,15 @@ use App\Application\Security\TokenClaims;
 use App\Domain\User\Role;
 
 /**
- * Puerto de emisión y validación del token de sesión (architecture §2). El rol viaja dentro del
- * token, no en el cuerpo de la petición (architecture §7). El adaptador real es JWT con vigencia
- * de 8 horas (CA-01.1, plan §1); la clave de firma viene del entorno (Art. IX).
+ * Port for issuing and validating the session token (architecture §2). The role travels inside the
+ * token, not in the request body (architecture §7). The real adapter is JWT with an 8-hour lifetime
+ * (CA-01.1, plan §1); the signing key comes from the environment (Art. IX).
  */
 interface TokenIssuer
 {
-    /** Emite un token para el usuario con su rol, vigente 8 horas (CA-01.1). */
+    /** Issues a token for the user with their role, valid for 8 hours (CA-01.1). */
     public function issue(int $userId, Role $role): string;
 
-    /** Las claims si el token es válido y no expiró; `null` en cualquier otro caso (CA-01.3). */
+    /** The claims if the token is valid and not expired; `null` in any other case (CA-01.3). */
     public function validate(string $token): ?TokenClaims;
 }

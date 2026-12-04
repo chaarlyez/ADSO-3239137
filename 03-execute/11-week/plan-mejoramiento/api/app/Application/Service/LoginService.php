@@ -11,9 +11,10 @@ use App\Application\Port\UserRepository;
 use App\Application\Result\Session;
 
 /**
- * Inicia sesión (HU-01). Con credenciales válidas emite un token de 8 horas con el rol dentro
- * (CA-01.1). Con credenciales inválidas lanza {@see UnauthorizedException} con un mensaje que **no**
- * dice si falló el usuario o la clave (CA-01.2): el mismo mensaje para «no existe» y «clave mala».
+ * Signs in (HU-01). With valid credentials it issues an 8-hour token with the role inside
+ * (CA-01.1). With invalid credentials it throws {@see UnauthorizedException} with a message that
+ * does **not** say whether the username or the password failed (CA-01.2): the same message for
+ * "does not exist" and "wrong password".
  */
 final readonly class LoginService
 {
@@ -29,7 +30,7 @@ final readonly class LoginService
         $normalized = strtolower(trim($username));
         $user = $this->users->findByUsername($normalized);
 
-        // Un solo camino de fallo: no se revela si el usuario no existe o la clave es incorrecta.
+        // A single failure path: it does not reveal whether the user does not exist or the password is wrong.
         if ($user === null || !$this->hasher->verify($password, $user->passwordHash())) {
             throw new UnauthorizedException('Usuario o contraseña inválidos.');
         }

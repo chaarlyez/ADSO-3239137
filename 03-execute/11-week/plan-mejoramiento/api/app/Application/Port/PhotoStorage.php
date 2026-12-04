@@ -5,12 +5,12 @@ declare(strict_types=1);
 namespace App\Application\Port;
 
 /**
- * Puerto de almacenamiento de fotos (architecture §2). Guarda el binario ya validado (JPG/PNG,
- * ≤ 2 MB) y devuelve una **clave opaca** que es lo único que la base conserva (CA-03.4). Cambiar
- * disco local por S3 toca solo el adaptador (Art. IV, OCP).
+ * Photo storage port (architecture §2). It stores the already-validated binary (JPG/PNG, ≤ 2 MB)
+ * and returns an **opaque key** that is the only thing the database keeps (CA-03.4). Swapping local
+ * disk for S3 touches only the adapter (Art. IV, OCP).
  */
 interface PhotoStorage
 {
-    /** Guarda la foto y devuelve su clave opaca (nunca una cadena vacía). */
+    /** Stores the photo and returns its opaque key (never an empty string). */
     public function store(string $binary, string $extension): string;
 }

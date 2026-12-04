@@ -5,13 +5,13 @@ declare(strict_types=1);
 namespace App\Application\Exception;
 
 /**
- * Raíz de los fallos de **caso de uso** (architecture §6). A diferencia de la
- * {@see \App\Domain\Shared\DomainException} (una invariante rota del dominio), estas marcan
- * situaciones de la coordinación: no encontrado, conflicto, no autenticado, prohibido, inválido.
+ * Root of **use-case** failures (architecture §6). Unlike
+ * {@see \App\Domain\Shared\DomainException} (a broken domain invariant), these flag
+ * coordination situations: not found, conflict, unauthenticated, forbidden, invalid.
  *
- * La aplicación no conoce códigos HTTP (Art. XI): es la capa de infraestructura la que traduce
- * **cada subclase** al estado del cuerpo único de error (RNF-4). El mensaje es texto para el
- * usuario y va en español (Art. VI, RN-6).
+ * The application knows nothing about HTTP status codes (Art. XI): the infrastructure layer is the
+ * one that maps **each subclass** to the status of the single error body (RNF-4). The message is
+ * user-facing text and is written in Spanish (Art. VI, RN-6).
  */
 abstract class ApplicationException extends \RuntimeException
 {

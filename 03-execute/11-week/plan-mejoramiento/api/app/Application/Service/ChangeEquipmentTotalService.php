@@ -9,9 +9,10 @@ use App\Application\Port\EquipmentRepository;
 use App\Domain\Catalog\Equipment;
 
 /**
- * Cambia el total de unidades de un equipo (CA-03.3). Ajusta las disponibles en la misma diferencia
- * y nunca las deja negativas; esa regla la aplica la entidad {@see Equipment::changeTotal()} y, si se
- * rompe, lanza una invariante de dominio (422). Sobre un equipo inexistente o dado de baja: 404.
+ * Changes the total number of units of an equipment item (CA-03.3). It adjusts the available count
+ * by the same difference and never leaves it negative; that rule is applied by the
+ * {@see Equipment::changeTotal()} entity and, if broken, throws a domain invariant (422). On a
+ * nonexistent or retired equipment item: 404.
  */
 final readonly class ChangeEquipmentTotalService
 {

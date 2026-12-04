@@ -11,9 +11,9 @@ use App\Application\Port\EquipmentRepository;
 use App\Application\Port\LoanRepository;
 
 /**
- * Da de baja un equipo (CA-03.5, solo admin). La baja es **lógica** (ADR-003, RN-5): el equipo deja
- * el catálogo pero sobrevive en los préstamos pasados. Un equipo con préstamos abiertos no se da de
- * baja (409). El instante de la baja viene del reloj del dominio (RN-6, UTC).
+ * Retires an equipment item (CA-03.5, admin only). The deletion is **logical** (ADR-003, RN-5): the
+ * item leaves the catalog but survives in past loans. An item with open loans is not retired (409).
+ * The instant of the deletion comes from the domain clock (RN-6, UTC).
  */
 final readonly class SoftDeleteEquipmentService
 {

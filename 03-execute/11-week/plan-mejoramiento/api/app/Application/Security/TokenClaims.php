@@ -7,8 +7,9 @@ namespace App\Application\Security;
 use App\Domain\User\Role;
 
 /**
- * Lo que un token válido afirma: quién es el usuario y con qué rol (CA-01.3). Es un dato de la
- * capa de aplicación, sin nada del framework ni del formato del token (JWT vive en infraestructura).
+ * What a valid token asserts: who the user is and with which role (CA-01.3). It is a piece of data
+ * of the application layer, with nothing from the framework or the token format (JWT lives in
+ * infrastructure).
  */
 final readonly class TokenClaims
 {
