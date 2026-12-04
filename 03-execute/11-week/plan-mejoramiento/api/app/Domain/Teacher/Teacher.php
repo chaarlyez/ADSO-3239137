@@ -7,8 +7,9 @@ namespace App\Domain\Teacher;
 use App\Domain\Shared\DomainException;
 
 /**
- * Docente (data-model §4). Es un **dato, no un usuario** (spec §1): no inicia sesión y **no se
- * elimina** (CA-05.3, RN-5). El documento es único; esa unicidad la impone la base (data-model §9).
+ * Teacher (data-model §4). It is **data, not a user** (spec §1): it does not sign in and is **not
+ * deleted** (CA-05.3, RN-5). The document is unique; that uniqueness is enforced by the database
+ * (data-model §9).
  */
 final class Teacher
 {

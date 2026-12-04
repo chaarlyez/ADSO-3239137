@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\Loan;
 
 /**
- * Estado de un préstamo (CA-08.1). Se **calcula** desde las líneas, nunca se almacena
- * (Art. VII; data-model §8): no hay columna `status`.
+ * Status of a loan (CA-08.1). It is **computed** from the lines, never stored
+ * (Art. VII; data-model §8): there is no `status` column.
  */
 enum LoanStatus: string
 {

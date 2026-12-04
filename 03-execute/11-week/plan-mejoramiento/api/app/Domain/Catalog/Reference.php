@@ -7,9 +7,10 @@ namespace App\Domain\Catalog;
 use App\Domain\Shared\DomainException;
 
 /**
- * La referencia de un equipo (CA-03.2): de 3 a 40 caracteres del conjunto `[A-Z0-9-]`, guardada
- * en mayúsculas y recortada. Objeto de valor inmutable: si se construye, es válida. La unicidad
- * entre equipos activos la impone la base (índice parcial, data-model §9), no este objeto.
+ * The reference of an equipment item (CA-03.2): 3 to 40 characters from the set `[A-Z0-9-]`, stored
+ * in uppercase and trimmed. Immutable value object: if it can be built, it is valid. Uniqueness
+ * among active equipment is enforced by the database (partial index, data-model §9), not by this
+ * object.
  */
 final readonly class Reference
 {
@@ -21,7 +22,7 @@ final readonly class Reference
     {
     }
 
-    /** Normaliza (recorta y pasa a mayúsculas) y valida; lanza si no cumple. */
+    /** Normalizes (trims and uppercases) and validates; throws if it does not comply. */
     public static function fromInput(string $raw): self
     {
         $normalized = strtoupper(trim($raw));

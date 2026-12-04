@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\Loan;
 
 /**
- * Estado de una línea (data-model §8). Derivado, no almacenado (Art. VII):
- * devuelta → `returned`; sin devolver y vencida → `overdue`; en otro caso → `open`.
+ * Status of a line (data-model §8). Derived, not stored (Art. VII):
+ * returned → `returned`; unreturned and overdue → `overdue`; otherwise → `open`.
  */
 enum LineStatus: string
 {

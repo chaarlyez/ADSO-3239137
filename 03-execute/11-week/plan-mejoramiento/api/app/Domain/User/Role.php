@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\User;
 
 /**
- * Rol de un usuario del sistema (spec §1). `admin` lo provisiona el despliegue desde variables de
- * entorno; **nadie lo otorga en ejecución** (CA-02.3). El docente no tiene rol: no es usuario.
+ * Role of a system user (spec §1). `admin` is provisioned by the deployment from environment
+ * variables; **no one grants it at runtime** (CA-02.3). A teacher has no role: it is not a user.
  */
 enum Role: string
 {

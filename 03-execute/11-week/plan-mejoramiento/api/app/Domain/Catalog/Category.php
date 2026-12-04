@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Domain\Catalog;
 
 /**
- * Una de las cinco categorías sembradas (data-model §2). El nombre en español se deriva del
- * código (única fuente): es el valor que la línea de préstamo congela.
+ * One of the five seeded categories (data-model §2). The Spanish name is derived from the code
+ * (single source): it is the value that the loan line freezes.
  */
 final readonly class Category
 {
@@ -16,7 +16,7 @@ final readonly class Category
     ) {
     }
 
-    /** Nombre para el usuario, en español (data-model §2, columna `name`). */
+    /** User-facing name, in Spanish (data-model §2, `name` column). */
     public function name(): string
     {
         return $this->code->displayName();

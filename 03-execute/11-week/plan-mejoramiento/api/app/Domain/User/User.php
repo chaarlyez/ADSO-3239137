@@ -7,10 +7,10 @@ namespace App\Domain\User;
 use App\Domain\Shared\DomainException;
 
 /**
- * Usuario del sistema: administrador o auxiliar (data-model §3). El `username` se guarda en
- * minúsculas y recortado, y es único (CA-02.2; la unicidad la impone la base). El dominio nunca
- * ve la clave en claro: recibe el hash ya calculado por el puerto `PasswordHasher` (Art. II, IX);
- * ese hash no se expone (RNF-3).
+ * System user: administrator or assistant (data-model §3). The `username` is stored in lowercase
+ * and trimmed, and is unique (CA-02.2; uniqueness is enforced by the database). The domain never
+ * sees the plaintext password: it receives the hash already computed by the `PasswordHasher` port
+ * (Art. II, IX); that hash is not exposed (RNF-3).
  */
 final class User
 {

@@ -7,12 +7,12 @@ namespace App\Domain\Loan;
 use App\Domain\Shared\DomainException;
 
 /**
- * Raíz del agregado préstamo (architecture §4). Nace con 1 o 2 líneas, sin repetir equipo
- * (CA-06.1, CA-06.2), y es inmutable salvo por la devolución de una línea (CA-06.7). Su estado se
- * **calcula** desde las líneas (Art. VII): no hay columna `status`.
+ * Root of the loan aggregate (architecture §4). It is born with 1 or 2 lines, without repeating
+ * equipment (CA-06.1, CA-06.2), and is immutable except for the return of a line (CA-06.7). Its
+ * status is **computed** from the lines (Art. VII): there is no `status` column.
  *
- * Las reglas que cruzan agregados —máximo 2 equipos sin devolver por docente (CA-06.4) y «sin
- * vencidos para pedir» (CA-06.5)— las coordina `LendEquipmentService`, no esta raíz.
+ * The cross-aggregate rules —a maximum of 2 unreturned items per teacher (CA-06.4) and "no overdue
+ * items to borrow" (CA-06.5)— are coordinated by `LendEquipmentService`, not by this root.
  */
 final class Loan
 {
@@ -53,8 +53,8 @@ final class Loan
     }
 
     /**
-     * Estado calculado (CA-08.1): todas las líneas devueltas → cerrado; alguna vencida →
-     * vencido; en otro caso → abierto. Una línea devuelta nunca cuenta como vencida.
+     * Computed status (CA-08.1): all lines returned → closed; any overdue → overdue; otherwise →
+     * open. A returned line never counts as overdue.
      */
     public function status(\DateTimeImmutable $now): LoanStatus
     {

@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Domain\Catalog;
 
 /**
- * Las cinco categorías fijas (data-model §2). El `value` es la clave estable en inglés que
- * guarda la base; `displayName()` es el nombre en español que una línea de préstamo congela
- * (RN-4, Art. VIII, XI). Catálogo cerrado: la API no crea ni borra categorías (fuera de alcance).
+ * The five fixed categories (data-model §2). The `value` is the stable English key that the
+ * database stores; `displayName()` is the Spanish name that a loan line freezes (RN-4, Art. VIII,
+ * XI). Closed catalog: the API neither creates nor deletes categories (out of scope).
  */
 enum CategoryCode: string
 {
@@ -17,7 +17,7 @@ enum CategoryCode: string
     case Projectors = 'projectors';
     case Tripods = 'tripods';
 
-    /** Nombre para el usuario, en español (el que se congela en la línea). */
+    /** User-facing name, in Spanish (the one frozen onto the line). */
     public function displayName(): string
     {
         return match ($this) {

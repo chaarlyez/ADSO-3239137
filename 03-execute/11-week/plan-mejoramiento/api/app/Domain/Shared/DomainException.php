@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Domain\Shared;
 
 /**
- * Violación de una invariante del dominio (constitución, Art. I: PHP puro, sin Illuminate).
+ * Violation of a domain invariant (constitution, Art. I: plain PHP, no Illuminate).
  *
- * El mensaje es texto para el usuario y por eso va en español (Art. XI). La capa de
- * infraestructura traduce esta excepción al cuerpo único de error (RNF-4); el dominio no
- * conoce códigos HTTP.
+ * The message is user-facing text and is therefore written in Spanish (Art. XI). The infrastructure
+ * layer maps this exception to the single error body (RNF-4); the domain knows nothing about HTTP
+ * status codes.
  */
 final class DomainException extends \DomainException
 {

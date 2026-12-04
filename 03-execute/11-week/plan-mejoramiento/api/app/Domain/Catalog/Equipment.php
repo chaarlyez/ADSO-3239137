@@ -7,13 +7,13 @@ namespace App\Domain\Catalog;
 use App\Domain\Shared\DomainException;
 
 /**
- * Agregado de catálogo (architecture §4). Guarda `totalUnits` y `availableUnits` y es el único
- * que descuenta o devuelve unidades. Invariante: 0 ≤ disponibles ≤ total (RN-1), la misma que el
- * `CHECK` de la base repite (Art. VI). La baja es lógica (`deletedAt`): un equipo inactivo deja el
- * catálogo pero sobrevive en los préstamos pasados (ADR-003, RN-5).
+ * Catalog aggregate (architecture §4). It holds `totalUnits` and `availableUnits` and is the only
+ * one that decrements or returns units. Invariant: 0 ≤ available ≤ total (RN-1), the same one that
+ * the database `CHECK` repeats (Art. VI). Deletion is logical (`deletedAt`): an inactive item
+ * leaves the catalog but survives in past loans (ADR-003, RN-5).
  *
- * El descuento atómico frente a la concurrencia (RNF-2) lo resuelve el repositorio con un UPDATE
- * condicional; `dispatchOne()` es la guarda de dominio equivalente para las pruebas sin base.
+ * The atomic decrement against concurrency (RNF-2) is resolved by the repository with a conditional
+ * UPDATE; `dispatchOne()` is the equivalent domain guard for tests without a database.
  */
 final class Equipment
 {
@@ -46,7 +46,7 @@ final class Equipment
         $this->name = $name;
     }
 
-    /** Alta de un equipo nuevo: las unidades disponibles arrancan iguales al total (CA-03.1). */
+    /** Registration of a new equipment item: available units start equal to the total (CA-03.1). */
     public static function create(
         string $name,
         Reference $reference,
@@ -57,7 +57,7 @@ final class Equipment
         return new self(null, $name, $reference, $categoryId, $totalUnits, $totalUnits, $photoKey);
     }
 
-    /** Descuenta una unidad al prestar; sin unidades disponibles lanza (CA-06.3). */
+    /** Decrements a unit on lending; with no available units it throws (CA-06.3). */
     public function dispatchOne(): void
     {
         if ($this->availableUnits <= 0) {
@@ -66,7 +66,7 @@ final class Equipment
         $this->availableUnits--;
     }
 
-    /** Devuelve una unidad; nunca supera el total (CA-07.3, RN-1). */
+    /** Returns a unit; it never exceeds the total (CA-07.3, RN-1). */
     public function returnOne(): void
     {
         if ($this->availableUnits >= $this->totalUnits) {
@@ -76,8 +76,8 @@ final class Equipment
     }
 
     /**
-     * Cambia el total y ajusta las disponibles en la misma diferencia; nunca deja disponibles
-     * negativas (CA-03.3).
+     * Changes the total and adjusts the available count by the same difference; it never leaves the
+     * available count negative (CA-03.3).
      */
     public function changeTotal(int $newTotal): void
     {
@@ -92,7 +92,7 @@ final class Equipment
         $this->availableUnits = $newAvailable;
     }
 
-    /** Baja lógica: marca inactivo conservando el equipo (ADR-003, RN-5). */
+    /** Logical deletion: marks inactive while keeping the equipment (ADR-003, RN-5). */
     public function softDelete(\DateTimeImmutable $at): void
     {
         $this->deletedAt = $at;

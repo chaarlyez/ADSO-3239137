@@ -7,14 +7,14 @@ namespace App\Domain\Loan;
 use App\Domain\Shared\DomainException;
 
 /**
- * Una línea de préstamo (data-model §7). Presta **una** unidad de un equipo y **congela** su
- * nombre, referencia y nombre de categoría del instante del préstamo (RN-4, Art. VIII, ADR-004):
- * el reporte lee de aquí, no del catálogo vivo. El vencimiento es `loanedAt + 3 días` (CA-06.6).
- * No guarda estado ni días de retraso: se calculan (Art. VII).
+ * A loan line (data-model §7). It lends **one** unit of an equipment item and **freezes** its name,
+ * reference and category name at the instant of the loan (RN-4, Art. VIII, ADR-004): the report
+ * reads from here, not from the live catalog. The due date is `loanedAt + 3 days` (CA-06.6). It
+ * stores neither status nor days late: they are computed (Art. VII).
  */
 final class LoanLine
 {
-    /** Plazo de préstamo en días (RN-2). */
+    /** Loan term in days (RN-2). */
     public const LOAN_DAYS = 3;
 
     private const SECONDS_PER_DAY = 86400;
@@ -31,9 +31,9 @@ final class LoanLine
     }
 
     /**
-     * Crea la línea de un equipo congelando sus datos y fijando el vencimiento a `loanedAt + 3
-     * días` (CA-06.6). El nombre, la referencia y la categoría se copian tal cual: a partir de
-     * aquí no siguen al catálogo (Art. VIII).
+     * Creates the line of an equipment item, freezing its data and setting the due date to
+     * `loanedAt + 3 days` (CA-06.6). The name, reference and category are copied as is: from here on
+     * they do not follow the catalog (Art. VIII).
      */
     public static function forLoan(
         int $equipmentId,
@@ -53,7 +53,7 @@ final class LoanLine
         );
     }
 
-    /** Marca la devolución; devolver dos veces lanza y nunca suma unidad dos veces (CA-07.2). */
+    /** Marks the return; returning twice throws and never adds a unit twice (CA-07.2). */
     public function markReturned(\DateTimeImmutable $at): void
     {
         if ($this->returnedAt !== null) {
@@ -67,7 +67,7 @@ final class LoanLine
         return $this->returnedAt !== null;
     }
 
-    /** Sin devolver y con vencimiento ya pasado respecto de `now` (data-model §8). */
+    /** Unreturned and with a due date already passed relative to `now` (data-model §8). */
     public function isOverdue(\DateTimeImmutable $now): bool
     {
         return $this->returnedAt === null && $this->dueAt < $now;
@@ -82,7 +82,7 @@ final class LoanLine
         return $this->dueAt < $now ? LineStatus::Overdue : LineStatus::Open;
     }
 
-    /** Días de retraso = floor((now - dueAt) / día) sobre líneas sin devolver y vencidas (CA-09.1). */
+    /** Days late = floor((now - dueAt) / day) over unreturned and overdue lines (CA-09.1). */
     public function daysLate(\DateTimeImmutable $now): int
     {
         if (!$this->isOverdue($now)) {
