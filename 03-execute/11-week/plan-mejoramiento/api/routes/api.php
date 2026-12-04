@@ -12,37 +12,37 @@ use App\Infrastructure\Http\Controllers\TeacherController;
 use App\Infrastructure\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-// Rutas del contrato (api-contract.md §12). Base `/api`. Públicas: login y health (CA-01.3).
-// `auth.token` valida el token; `role:admin` exige rol admin. Las compartidas solo exigen token.
+// Contract routes (api-contract.md §12). Base `/api`. Public: login and health (CA-01.3).
+// `auth.token` validates the token; `role:admin` requires the admin role. The shared ones only require a token.
 
 Route::get('/health', fn () => response()->json(['status' => 'ok']));
 Route::post('/auth/login', [AuthController::class, 'login']);
 
 Route::middleware('auth.token')->group(function (): void {
-    // Usuarios — solo admin (HU-02)
+    // Users — admin only (HU-02)
     Route::post('/users', [UserController::class, 'store'])->middleware('role:admin');
 
-    // Equipos (HU-03, HU-04)
+    // Equipment (HU-03, HU-04)
     Route::get('/equipment', [EquipmentController::class, 'index']);
     Route::get('/equipment/{id}', [EquipmentController::class, 'show'])->whereNumber('id');
     Route::post('/equipment', [EquipmentController::class, 'store'])->middleware('role:admin');
     Route::patch('/equipment/{id}', [EquipmentController::class, 'update'])->whereNumber('id')->middleware('role:admin');
     Route::delete('/equipment/{id}', [EquipmentController::class, 'destroy'])->whereNumber('id')->middleware('role:admin');
 
-    // Docentes (HU-05)
+    // Teachers (HU-05)
     Route::get('/teachers', [TeacherController::class, 'index']);
     Route::post('/teachers', [TeacherController::class, 'store']);
 
-    // Préstamos (HU-06, HU-08)
+    // Loans (HU-06, HU-08)
     Route::get('/loans/{id}', [LoanController::class, 'show'])->whereNumber('id');
     Route::post('/loans', [LoanController::class, 'store']);
 
-    // Devoluciones (HU-07)
+    // Returns (HU-07)
     Route::post('/loan-lines/{id}/return', [ReturnController::class, 'store'])->whereNumber('id');
 
-    // Vencidos (HU-09)
+    // Overdue (HU-09)
     Route::get('/overdue', [OverdueController::class, 'index']);
 
-    // Reporte de más solicitados — solo admin (HU-10)
+    // Most-requested report — admin only (HU-10)
     Route::get('/reports/most-requested', [ReportController::class, 'mostRequested'])->middleware('role:admin');
 });

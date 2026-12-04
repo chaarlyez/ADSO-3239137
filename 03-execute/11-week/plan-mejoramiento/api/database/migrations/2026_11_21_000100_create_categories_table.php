@@ -5,22 +5,22 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
-// `categories`: catálogo cerrado de cinco categorías fijas (data-model §2).
-// La API no lo crea ni lo borra: lo siembra esta migración (Art. V y VI).
+// `categories`: closed catalog of five fixed categories (data-model §2).
+// The API neither creates nor deletes it: it is seeded by this migration (Art. V and VI).
 return new class extends Migration
 {
     public function up(): void
     {
         Schema::create('categories', function (Blueprint $table): void {
             $table->bigIncrements('id');
-            $table->string('code', 20);                    // clave estable en inglés
-            $table->string('name', 40);                    // nombre para el usuario, en español
+            $table->string('code', 20);                    // stable English key
+            $table->string('name', 40);                    // user-facing name, in Spanish
 
             $table->unique('code', 'categories_code_unique');
         });
 
-        // Semilla: cinco filas en este orden. El `name` es el que una línea de préstamo
-        // congela (data-model §6). `code` en inglés, `name` en español (Art. XI).
+        // Seed: five rows in this order. The `name` is the one a loan line
+        // freezes (data-model §6). `code` in English, `name` in Spanish (Art. XI).
         DB::table('categories')->insert([
             ['code' => 'cameras',     'name' => 'Cámaras'],
             ['code' => 'microphones', 'name' => 'Micrófonos'],

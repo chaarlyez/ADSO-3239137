@@ -13,7 +13,7 @@ return [
             'throw' => false,
         ],
 
-        // Fotos de equipo: se guardan por clave opaca (CA-03.4), fuera del acceso público directo.
+        // Equipment photos: stored by opaque key (CA-03.4), outside direct public access.
         'photos' => [
             'driver' => 'local',
             'root' => storage_path('app/photos'),

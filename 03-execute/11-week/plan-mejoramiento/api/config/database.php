@@ -4,7 +4,7 @@ use Illuminate\Support\Str;
 
 return [
 
-    // El proyecto corre contra PostgreSQL (ver data-model.md).
+    // The project runs against PostgreSQL (see data-model.md).
     'default' => env('DB_CONNECTION', 'pgsql'),
 
     'connections' => [
@@ -24,7 +24,7 @@ return [
             'sslmode' => 'prefer',
         ],
 
-        // Solo para pruebas unitarias que no tocan el esquema real.
+        // Only for unit tests that do not touch the real schema.
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),

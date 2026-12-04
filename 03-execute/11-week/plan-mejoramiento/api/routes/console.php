@@ -12,8 +12,9 @@ Artisan::command('inspire', function (): void {
     $this->comment('av-equipment — préstamo de equipos audiovisuales.');
 })->purpose('Mensaje de cortesía');
 
-// Provisiona el administrador inicial desde el entorno (spec §1, CA-02.3): el despliegue lo crea,
-// nunca la API. Idempotente: si ya existe, no hace nada. La clave viaja en claro solo de paso al hash.
+// Provisions the initial administrator from the environment (spec §1, CA-02.3): the deployment
+// creates it, never the API. Idempotent: if it already exists, it does nothing. The password
+// travels in plaintext only on its way to the hash.
 Artisan::command('app:provision-admin', function (UserRepository $users, PasswordHasher $hasher): int {
     $username = strtolower(trim((string) env('ADMIN_USERNAME', '')));
     $password = (string) env('ADMIN_PASSWORD', '');

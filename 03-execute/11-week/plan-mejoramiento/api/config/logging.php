@@ -27,7 +27,7 @@ return [
             'replace_placeholders' => true,
         ],
 
-        // En contenedor conviene registrar a la salida estándar.
+        // In a container it is best to log to standard output.
         'stderr' => [
             'driver' => 'monolog',
             'level' => env('LOG_LEVEL', 'debug'),

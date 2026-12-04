@@ -10,7 +10,7 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
-    // Todas las fechas son instantes UTC (RN-6).
+    // All dates are UTC instants (RN-6).
     'timezone' => 'UTC',
 
     'locale' => 'es',
