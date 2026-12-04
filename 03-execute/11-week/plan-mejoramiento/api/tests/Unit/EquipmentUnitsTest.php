@@ -7,8 +7,8 @@ use App\Domain\Catalog\Reference;
 use App\Domain\Shared\DomainException;
 
 /**
- * Prueba 1 del plan §3. El descuento y la devolución de unidades respetan 0 ≤ disponibles ≤ total
- * (RN-1, V-1). La misma invariante vive en el `CHECK` de la base (Art. VI).
+ * Test 1 of plan §3. Decrementing and returning units respect 0 ≤ available ≤ total (RN-1, V-1).
+ * The same invariant lives in the database `CHECK` (Art. VI).
  */
 
 function equipmentWith(int $total, ?int $available = null): Equipment
@@ -23,14 +23,14 @@ function equipmentWith(int $total, ?int $available = null): Equipment
     );
 }
 
-it('arranca con las disponibles iguales al total al dar de alta', function () {
+it('starts with available equal to total on creation', function () {
     $equipment = Equipment::create('Cámara Sony A7', Reference::fromInput('CAM-001'), 1, 4);
 
     expect($equipment->totalUnits())->toBe(4)
         ->and($equipment->availableUnits())->toBe(4);
 });
 
-it('descuenta una unidad al prestar', function () {
+it('decrements one unit on lending', function () {
     $equipment = equipmentWith(total: 3);
 
     $equipment->dispatchOne();
@@ -38,13 +38,13 @@ it('descuenta una unidad al prestar', function () {
     expect($equipment->availableUnits())->toBe(2);
 });
 
-it('no presta cuando no hay unidades disponibles', function () {
+it('does not lend when there are no available units', function () {
     $equipment = equipmentWith(total: 2, available: 0);
 
     expect(fn () => $equipment->dispatchOne())->toThrow(DomainException::class);
 });
 
-it('suma una unidad al devolver', function () {
+it('adds one unit on return', function () {
     $equipment = equipmentWith(total: 3, available: 1);
 
     $equipment->returnOne();
@@ -52,22 +52,22 @@ it('suma una unidad al devolver', function () {
     expect($equipment->availableUnits())->toBe(2);
 });
 
-it('nunca deja las disponibles por encima del total al devolver', function () {
+it('never leaves available above the total on return', function () {
     $equipment = equipmentWith(total: 2, available: 2);
 
     expect(fn () => $equipment->returnOne())->toThrow(DomainException::class);
 });
 
-it('rechaza construir con disponibles fuera de rango', function () {
+it('rejects building with available out of range', function () {
     expect(fn () => equipmentWith(total: 2, available: 3))->toThrow(DomainException::class);
     expect(fn () => equipmentWith(total: 2, available: -1))->toThrow(DomainException::class);
 });
 
-it('exige al menos una unidad de total', function () {
+it('requires at least one unit of total', function () {
     expect(fn () => equipmentWith(total: 0))->toThrow(DomainException::class);
 });
 
-it('ajusta las disponibles en la misma diferencia al cambiar el total', function () {
+it('adjusts available by the same difference when changing the total', function () {
     $equipment = equipmentWith(total: 5, available: 2);
 
     $equipment->changeTotal(8);
@@ -76,7 +76,7 @@ it('ajusta las disponibles en la misma diferencia al cambiar el total', function
         ->and($equipment->availableUnits())->toBe(5);
 });
 
-it('no deja disponibles negativas al reducir el total', function () {
+it('does not leave available negative when reducing the total', function () {
     $equipment = equipmentWith(total: 5, available: 1);
 
     expect(fn () => $equipment->changeTotal(3))->toThrow(DomainException::class);

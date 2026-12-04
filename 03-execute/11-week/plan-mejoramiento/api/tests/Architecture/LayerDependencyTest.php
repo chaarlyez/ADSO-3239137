@@ -3,21 +3,21 @@
 declare(strict_types=1);
 
 /**
- * A-1, A-2 (architecture §8) · Las flechas apuntan siempre hacia adentro. Se verifica con las pruebas
- * de arquitectura de Pest, además del contrato de Deptrac (`deptrac.yaml`).
+ * A-1, A-2 (architecture §8) · The arrows always point inward. Verified with Pest's architecture
+ * tests, in addition to the Deptrac contract (`deptrac.yaml`).
  */
 
-// A-1: el dominio es PHP puro. No conoce la aplicación, la infraestructura ni el framework.
-arch('el dominio no depende de capas externas ni de Illuminate')
+// A-1: the domain is plain PHP. It knows nothing about the application, the infrastructure or the framework.
+arch('the domain does not depend on outer layers or Illuminate')
     ->expect('App\Domain')
     ->not->toUse(['App\Application', 'App\Infrastructure', 'Illuminate']);
 
-// A-2: la aplicación define los puertos, pero no conoce quién los implementa ni el framework.
-arch('la aplicación no depende de la infraestructura ni de Illuminate')
+// A-2: the application defines the ports, but does not know who implements them or the framework.
+arch('the application does not depend on infrastructure or Illuminate')
     ->expect('App\Application')
     ->not->toUse(['App\Infrastructure', 'Illuminate']);
 
-// Los servicios de caso de uso hablan con el exterior solo por los puertos (DIP).
-arch('los servicios de aplicación no instancian infraestructura')
+// The use-case services talk to the outside only through the ports (DIP).
+arch('the application services do not instantiate infrastructure')
     ->expect('App\Application\Service')
     ->not->toUse('App\Infrastructure');

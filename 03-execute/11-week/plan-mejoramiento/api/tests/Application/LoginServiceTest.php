@@ -11,7 +11,7 @@ use Tests\Support\FakeTokenIssuer;
 use Tests\Support\InMemoryUserRepository;
 
 /**
- * HU-01 · Iniciar sesión (CA-01.1, CA-01.2). Caso de uso con dobles en memoria de los puertos.
+ * HU-01 · Sign in (CA-01.1, CA-01.2). Use case with in-memory doubles of the ports.
  */
 beforeEach(function (): void {
     $this->users = new InMemoryUserRepository();
@@ -21,27 +21,27 @@ beforeEach(function (): void {
     $this->users->save(new User(null, 'ana', $this->hasher->hash('secreta'), Role::Assistant));
 });
 
-it('emite un token con el rol para credenciales válidas', function (): void {
+it('issues a token with the role for valid credentials', function (): void {
     $session = $this->service->handle('ana', 'secreta');
 
     expect($session->role)->toBe(Role::Assistant)
         ->and($session->token)->toBe('tok.1.assistant');
 });
 
-it('normaliza el usuario antes de buscarlo', function (): void {
-    // El username se guarda en minúsculas y recortado; iniciar sesión con otra caja igual funciona.
+it('normalizes the username before looking it up', function (): void {
+    // The username is stored lowercased and trimmed; signing in with another case still works.
     $session = $this->service->handle('  ANA  ', 'secreta');
 
     expect($session->role)->toBe(Role::Assistant);
 });
 
-it('rechaza una clave incorrecta sin revelar cuál falló', function (): void {
+it('rejects a wrong password without revealing which one failed', function (): void {
     expect(fn () => $this->service->handle('ana', 'otra'))
         ->toThrow(UnauthorizedException::class, 'Usuario o contraseña inválidos.');
 });
 
-it('da el mismo mensaje cuando el usuario no existe', function (): void {
-    // CA-01.2: «no existe» y «clave mala» responden idéntico, para no filtrar qué usuarios hay.
+it('gives the same message when the user does not exist', function (): void {
+    // CA-01.2: "does not exist" and "wrong password" answer identically, so as not to leak which users exist.
     expect(fn () => $this->service->handle('fantasma', 'secreta'))
         ->toThrow(UnauthorizedException::class, 'Usuario o contraseña inválidos.');
 });

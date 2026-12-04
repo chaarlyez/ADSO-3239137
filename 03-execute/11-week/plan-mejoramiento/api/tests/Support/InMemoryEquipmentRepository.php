@@ -9,10 +9,10 @@ use App\Application\Query\Paginated;
 use App\Domain\Catalog\Equipment;
 
 /**
- * Repositorio de equipos en memoria. El descuento y la devolución de una unidad mutan la entidad
- * guardada, igual que el UPDATE condicional del adaptador real (CA-06.3, CA-07.3). Es
- * {@see Snapshotable}: la foto y la restauración clonan las entidades para que una transacción que
- * lanza deje las unidades como estaban (atomicidad del préstamo).
+ * In-memory equipment repository. Decrementing and returning a unit mutate the stored entity, just
+ * like the conditional UPDATE of the real adapter (CA-06.3, CA-07.3). It is {@see Snapshotable}: the
+ * snapshot and restore clone the entities so that a transaction that throws leaves the units as they
+ * were (loan atomicity).
  */
 final class InMemoryEquipmentRepository implements EquipmentRepository, Snapshotable
 {

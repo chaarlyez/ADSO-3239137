@@ -8,9 +8,10 @@ use App\Application\Port\UserRepository;
 use App\Domain\User\User;
 
 /**
- * Repositorio de usuarios en memoria. El `username` que guarda la entidad ya viene normalizado
- * (minúsculas y recortado), por eso la búsqueda compara directo. No hay unicidad impuesta aquí: la
- * del nombre la verifica el servicio antes de guardar (CA-02.2), como haría contra la base real.
+ * In-memory user repository. The `username` stored by the entity already comes normalized
+ * (lowercase and trimmed), which is why the search compares directly. No uniqueness is enforced
+ * here: the username's is checked by the service before saving (CA-02.2), as it would against the
+ * real database.
  */
 final class InMemoryUserRepository implements UserRepository
 {

@@ -7,8 +7,8 @@ namespace Tests\Support;
 use App\Application\Port\Clock;
 
 /**
- * Reloj fijo: devuelve siempre el mismo instante para que las pruebas de vencimiento y congelado
- * sean deterministas (plan §3). Avanzable con {@see advance()} para simular el paso del tiempo.
+ * Fixed clock: it always returns the same instant so that the due-date and freezing tests are
+ * deterministic (plan §3). Advanceable with {@see advance()} to simulate the passing of time.
  */
 final class FixedClock implements Clock
 {

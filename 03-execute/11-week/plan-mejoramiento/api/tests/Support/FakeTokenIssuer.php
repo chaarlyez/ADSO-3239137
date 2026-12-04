@@ -9,9 +9,9 @@ use App\Application\Security\TokenClaims;
 use App\Domain\User\Role;
 
 /**
- * Emisor de token de mentira: codifica usuario y rol en una cadena legible, sin firma JWT real. La
- * vigencia de 8 horas (CA-01.1) la verifica la prueba de infraestructura del adaptador real; aquí
- * basta con que el servicio emita un token con el rol correcto.
+ * Fake token issuer: it encodes user and role in a readable string, without a real JWT signature.
+ * The 8-hour lifetime (CA-01.1) is checked by the infrastructure test of the real adapter; here it
+ * is enough that the service issues a token with the correct role.
  */
 final class FakeTokenIssuer implements TokenIssuer
 {

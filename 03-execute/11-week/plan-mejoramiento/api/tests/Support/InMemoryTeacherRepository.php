@@ -9,8 +9,8 @@ use App\Application\Query\Paginated;
 use App\Domain\Teacher\Teacher;
 
 /**
- * Repositorio de docentes en memoria. Sin método de borrado a propósito: el docente no se elimina
- * (CA-05.3, RN-5). La unicidad del documento la verifica el servicio antes de guardar (CA-05.1).
+ * In-memory teacher repository. Deliberately without a delete method: the teacher is not deleted
+ * (CA-05.3, RN-5). The document uniqueness is checked by the service before saving (CA-05.1).
  */
 final class InMemoryTeacherRepository implements TeacherRepository
 {

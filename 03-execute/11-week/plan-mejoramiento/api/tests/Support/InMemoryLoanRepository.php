@@ -9,12 +9,12 @@ use App\Domain\Loan\Loan;
 use App\Domain\Loan\LoanLine;
 
 /**
- * Repositorio de préstamos en memoria. Al guardar asigna ids a la cabecera y a cada línea y las
- * indexa para la devolución (HU-07). La marca de devolución es idempotente: una línea ya devuelta
- * responde que no cambió, para que el servicio nunca sume la unidad dos veces (CA-07.2).
+ * In-memory loan repository. On save it assigns ids to the header and to each line and indexes them
+ * for the return (HU-07). The return mark is idempotent: an already-returned line reports that it
+ * did not change, so the service never adds the unit twice (CA-07.2).
  *
- * Es {@see Snapshotable}: restaura la lista de préstamos a la de antes de la transacción, de modo
- * que un préstamo que falla a mitad no quede registrado (CA-06.3).
+ * It is {@see Snapshotable}: it restores the loan list to the one before the transaction, so that a
+ * loan that fails halfway is not recorded (CA-06.3).
  */
 final class InMemoryLoanRepository implements LoanRepository, Snapshotable
 {

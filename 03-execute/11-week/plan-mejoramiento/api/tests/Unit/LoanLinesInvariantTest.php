@@ -7,7 +7,7 @@ use App\Domain\Loan\LoanLine;
 use App\Domain\Shared\DomainException;
 
 /**
- * Prueba 3 del plan §3. Un préstamo trae de 1 a 2 líneas y no repite el mismo equipo
+ * Test 3 of plan §3. A loan carries 1 to 2 lines and does not repeat the same equipment
  * (CA-06.1, CA-06.2).
  */
 
@@ -33,28 +33,28 @@ function loanWithLines(array $lines): Loan
     );
 }
 
-it('acepta un préstamo de una línea', function () {
+it('accepts a loan of one line', function () {
     $loan = loanWithLines([lineForEquipment(1)]);
 
     expect($loan->lines())->toHaveCount(1);
 });
 
-it('acepta un préstamo de dos líneas de equipos distintos', function () {
+it('accepts a loan of two lines of different equipment', function () {
     $loan = loanWithLines([lineForEquipment(1), lineForEquipment(2)]);
 
     expect($loan->lines())->toHaveCount(2);
 });
 
-it('rechaza un préstamo sin líneas', function () {
+it('rejects a loan with no lines', function () {
     expect(fn () => loanWithLines([]))->toThrow(DomainException::class);
 });
 
-it('rechaza un préstamo con más de dos líneas', function () {
+it('rejects a loan with more than two lines', function () {
     expect(fn () => loanWithLines([lineForEquipment(1), lineForEquipment(2), lineForEquipment(3)]))
         ->toThrow(DomainException::class);
 });
 
-it('rechaza repetir el mismo equipo en un préstamo', function () {
+it('rejects repeating the same equipment in a loan', function () {
     expect(fn () => loanWithLines([lineForEquipment(1), lineForEquipment(1)]))
         ->toThrow(DomainException::class);
 });

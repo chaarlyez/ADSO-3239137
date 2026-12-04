@@ -5,13 +5,13 @@ declare(strict_types=1);
 use App\Domain\Loan\LoanLine;
 
 /**
- * Prueba 6 del plan §3. Los días de retraso son `floor((now - due_at) / día)` sobre líneas sin
- * devolver y vencidas; en cualquier otro caso son 0 (CA-09.1).
+ * Test 6 of plan §3. The days late are `floor((now - due_at) / day)` over unreturned and overdue
+ * lines; in any other case they are 0 (CA-09.1).
  */
 
 function lineDueOn(string $loanedAt): LoanLine
 {
-    // due_at = loaned_at + 3 días.
+    // due_at = loaned_at + 3 days.
     return LoanLine::forLoan(
         1,
         'Cámara',
@@ -26,35 +26,35 @@ function at(string $instant): DateTimeImmutable
     return new DateTimeImmutable($instant, new DateTimeZone('UTC'));
 }
 
-it('no tiene retraso antes del vencimiento', function () {
-    // Vence el 13; el ahora es el 12.
+it('has no delay before the due date', function () {
+    // Due on the 13th; now is the 12th.
     $line = lineDueOn('2026-11-10T00:00:00');
 
     expect($line->daysLate(at('2026-11-12T00:00:00')))->toBe(0);
 });
 
-it('redondea hacia abajo los días de retraso', function () {
-    // Vence el 13 a las 00:00; el ahora es el 15 a las 12:00 → 2 días y medio → 2.
+it('rounds the days late down', function () {
+    // Due on the 13th at 00:00; now is the 15th at 12:00 → 2 and a half days → 2.
     $line = lineDueOn('2026-11-10T00:00:00');
 
     expect($line->daysLate(at('2026-11-15T12:00:00')))->toBe(2);
 });
 
-it('cuenta los días completos exactos', function () {
-    // Vence el 13 a las 00:00; el ahora es el 15 a las 00:00 → 2 días justos.
+it('counts exact whole days', function () {
+    // Due on the 13th at 00:00; now is the 15th at 00:00 → exactly 2 days.
     $line = lineDueOn('2026-11-10T00:00:00');
 
     expect($line->daysLate(at('2026-11-15T00:00:00')))->toBe(2);
 });
 
-it('no cuenta retraso en menos de un día pasado el vencimiento', function () {
-    // Vence el 13 a las 00:00; el ahora es el 13 a las 23:00 → 23 h → 0.
+it('does not count delay in less than a day past the due date', function () {
+    // Due on the 13th at 00:00; now is the 13th at 23:00 → 23 h → 0.
     $line = lineDueOn('2026-11-10T00:00:00');
 
     expect($line->daysLate(at('2026-11-13T23:00:00')))->toBe(0);
 });
 
-it('no tiene retraso cuando la línea ya se devolvió', function () {
+it('has no delay when the line was already returned', function () {
     $line = lineDueOn('2026-11-10T00:00:00');
     $line->markReturned(at('2026-11-14T00:00:00'));
 

@@ -9,8 +9,8 @@ use App\Domain\Catalog\Category;
 use App\Domain\Catalog\CategoryCode;
 
 /**
- * Las cinco categorías sembradas (data-model §2, §11), con ids estables 1..5 en el orden del enum.
- * Catálogo cerrado: no se crean ni borran.
+ * The five seeded categories (data-model §2, §11), with stable ids 1..5 in enum order. Closed
+ * catalog: they are neither created nor deleted.
  */
 final class InMemoryCategoryRepository implements CategoryRepository
 {

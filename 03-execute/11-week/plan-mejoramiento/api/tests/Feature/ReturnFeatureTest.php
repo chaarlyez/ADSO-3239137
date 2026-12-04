@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 /**
- * HU-07 · Devolución de extremo a extremo (CA-07.1, CA-07.2, CA-07.4). Suma 1 a las disponibles, cierra
- * el préstamo cuando todas las líneas se devuelven, y devolver dos veces es conflicto.
+ * HU-07 · End-to-end return (CA-07.1, CA-07.2, CA-07.4). It adds 1 to the available count, closes
+ * the loan when all lines are returned, and returning twice is a conflict.
  */
 beforeEach(function (): void {
     $this->admin = authAs('admin', 'jefe');
@@ -18,7 +18,7 @@ beforeEach(function (): void {
     $this->loanId = $loan['id'];
 });
 
-it('devuelve la línea, repone la unidad y cierra el préstamo', function (): void {
+it('returns the line, restores the unit and closes the loan', function (): void {
     $this->postJson("/api/loan-lines/{$this->lineId}/return", [], $this->admin)
         ->assertOk()
         ->assertJsonPath('status', 'returned')
@@ -28,13 +28,13 @@ it('devuelve la línea, repone la unidad y cierra el préstamo', function (): vo
     $this->getJson("/api/loans/{$this->loanId}", $this->admin)->assertJsonPath('status', 'closed');
 });
 
-it('devolver dos veces es 409 y no suma la unidad dos veces', function (): void {
+it('returning twice is 409 and does not add the unit twice', function (): void {
     $this->postJson("/api/loan-lines/{$this->lineId}/return", [], $this->admin)->assertOk();
 
     $this->postJson("/api/loan-lines/{$this->lineId}/return", [], $this->admin)
         ->assertStatus(409)
         ->assertJsonPath('error.code', 'conflict');
 
-    // Sigue en el total, nunca lo supera (CA-07.3).
+    // It stays at the total, never exceeds it (CA-07.3).
     $this->getJson("/api/equipment/{$this->equipmentId}", $this->admin)->assertJsonPath('availableUnits', 2);
 });

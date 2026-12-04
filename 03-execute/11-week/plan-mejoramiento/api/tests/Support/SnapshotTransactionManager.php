@@ -7,9 +7,10 @@ namespace Tests\Support;
 use App\Application\Port\TransactionManager;
 
 /**
- * Doble del puerto transaccional. Fotografía los dobles indicados antes de correr; si la operación
- * lanza, los restaura y relanza. Así una prueba sin base verifica la atomicidad real del préstamo
- * (CA-06.3): si la segunda línea se queda sin unidades, la primera no queda descontada.
+ * Double of the transactional port. It snapshots the given doubles before running; if the operation
+ * throws, it restores them and rethrows. This way a test without a database verifies the real
+ * atomicity of the loan (CA-06.3): if the second line runs out of units, the first is not left
+ * decremented.
  */
 final class SnapshotTransactionManager implements TransactionManager
 {

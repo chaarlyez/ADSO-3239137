@@ -7,8 +7,8 @@ namespace Tests\Support;
 use App\Application\Port\PasswordHasher;
 
 /**
- * Hash de mentira, reversible solo para la prueba: el «hash» es la clave con un prefijo. Sirve para
- * comprobar que el servicio hashea al crear y verifica al iniciar sesión, sin el costo de Argon2id.
+ * Fake hash, reversible only for the test: the "hash" is the password with a prefix. It serves to
+ * check that the service hashes on creation and verifies on sign-in, without the cost of Argon2id.
  */
 final class FakePasswordHasher implements PasswordHasher
 {

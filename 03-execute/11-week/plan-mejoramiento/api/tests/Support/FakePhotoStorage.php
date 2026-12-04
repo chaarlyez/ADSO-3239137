@@ -7,12 +7,12 @@ namespace Tests\Support;
 use App\Application\Port\PhotoStorage;
 
 /**
- * Almacén de fotos en memoria: guarda el binario y devuelve una clave opaca (CA-03.4). No toca el
- * disco; permite comprobar que el servicio delega el guardado sin acoplarse al sistema de archivos.
+ * In-memory photo store: stores the binary and returns an opaque key (CA-03.4). It does not touch
+ * disk; it lets us check that the service delegates storage without coupling to the file system.
  */
 final class FakePhotoStorage implements PhotoStorage
 {
-    /** @var array<string, string> clave opaca => binario */
+    /** @var array<string, string> opaque key => binary */
     public array $stored = [];
 
     public function store(string $binary, string $extension): string

@@ -17,8 +17,8 @@ use Tests\Support\InMemoryTeacherRepository;
 use Tests\Support\SnapshotTransactionManager;
 
 /**
- * HU-07 · Registrar una devolución (CA-07.1, CA-07.2). Devolver una vez suma 1; devolver dos veces
- * es conflicto y nunca suma la unidad dos veces.
+ * HU-07 · Register a return (CA-07.1, CA-07.2). Returning once adds 1; returning twice is a conflict
+ * and never adds the unit twice.
  */
 beforeEach(function (): void {
     $this->equipment = new InMemoryEquipmentRepository();
@@ -45,8 +45,8 @@ beforeEach(function (): void {
     $this->lineId = (int) $loan->lines()[0]->id();
 });
 
-it('devuelve la línea y suma una unidad disponible', function (): void {
-    // Tras prestar quedaban 1 de 2 disponibles; devolver repone a 2.
+it('returns the line and adds one available unit', function (): void {
+    // After lending there was 1 of 2 available; returning restores it to 2.
     expect($this->equipment->findActiveById((int) $this->equipmentItem->id())->availableUnits())->toBe(1);
 
     $this->service->handle($this->lineId);
@@ -56,17 +56,17 @@ it('devuelve la línea y suma una unidad disponible', function (): void {
         ->and($this->equipment->findActiveById((int) $this->equipmentItem->id())->availableUnits())->toBe(2);
 });
 
-it('devolver dos veces es conflicto y no suma la unidad dos veces', function (): void {
+it('returning twice is a conflict and does not add the unit twice', function (): void {
     $this->service->handle($this->lineId);
 
     expect(fn () => $this->service->handle($this->lineId))
         ->toThrow(ConflictException::class, 'La línea ya fue devuelta.');
 
-    // CA-07.2 / CA-07.3: sigue en 2, nunca sube a 3.
+    // CA-07.2 / CA-07.3: it stays at 2, never rises to 3.
     expect($this->equipment->findActiveById((int) $this->equipmentItem->id())->availableUnits())->toBe(2);
 });
 
-it('rechaza devolver una línea inexistente', function (): void {
+it('rejects returning a nonexistent line', function (): void {
     expect(fn () => $this->service->handle(999))
         ->toThrow(NotFoundException::class, 'La línea de préstamo no existe.');
 });

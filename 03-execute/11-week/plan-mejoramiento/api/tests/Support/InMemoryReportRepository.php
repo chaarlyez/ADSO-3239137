@@ -9,9 +9,10 @@ use App\Application\Report\MostRequestedRow;
 use App\Application\Report\OverdueRow;
 
 /**
- * Reportes servidos desde listas preparadas por la prueba. El agregado real (GROUP BY sobre las
- * líneas congeladas, con su orden) lo hace el adaptador SQL; aquí se comprueba que el servicio
- * delega, respeta el rango y no inventa filas. Devuelve lo cargado solo si el rango es coherente.
+ * Reports served from lists prepared by the test. The real aggregate (GROUP BY over the frozen
+ * lines, with its ordering) is done by the SQL adapter; here it is checked that the service
+ * delegates, respects the range and does not invent rows. It returns what was loaded only if the
+ * range is coherent.
  *
  * @see \App\Application\Service\MostRequestedReportService
  */

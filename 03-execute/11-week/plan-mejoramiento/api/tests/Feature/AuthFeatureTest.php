@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 /**
- * HU-01 · Autenticación y autorización de extremo a extremo (CA-01.2, CA-01.3). Recorre el middleware
- * real contra PostgreSQL.
+ * HU-01 · End-to-end authentication and authorization (CA-01.2, CA-01.3). It walks the real
+ * middleware against PostgreSQL.
  */
-it('expone /health y /auth/login sin token', function (): void {
+it('exposes /health and /auth/login without a token', function (): void {
     $this->getJson('/api/health')->assertOk()->assertJson(['status' => 'ok']);
 
     provisionUser('assistant', 'ana');
@@ -16,18 +16,18 @@ it('expone /health y /auth/login sin token', function (): void {
         ->assertJsonStructure(['token', 'role', 'expiresAt']);
 });
 
-it('responde 401 sin token en una ruta protegida', function (): void {
+it('responds 401 without a token on a protected route', function (): void {
     $this->getJson('/api/equipment')->assertStatus(401)->assertJsonPath('error.code', 'unauthorized');
 });
 
-it('responde 403 cuando el rol no alcanza', function (): void {
-    // Un auxiliar no puede crear usuarios (es solo admin, HU-02).
+it('responds 403 when the role is not enough', function (): void {
+    // An assistant cannot create users (that is admin only, HU-02).
     $this->postJson('/api/users', ['username' => 'x', 'password' => 'y', 'role' => 'assistant'], authAs('assistant'))
         ->assertStatus(403)
         ->assertJsonPath('error.code', 'forbidden');
 });
 
-it('responde 401 con credenciales inválidas sin revelar cuál falló', function (): void {
+it('responds 401 with invalid credentials without revealing which one failed', function (): void {
     provisionUser('assistant', 'ana');
 
     $this->postJson('/api/auth/login', ['username' => 'ana', 'password' => 'mala'])

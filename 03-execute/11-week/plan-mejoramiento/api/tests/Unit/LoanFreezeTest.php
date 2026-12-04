@@ -5,11 +5,11 @@ declare(strict_types=1);
 use App\Domain\Loan\LoanLine;
 
 /**
- * Prueba 4 del plan §3. La línea congela nombre, referencia y nombre de categoría del instante
- * del préstamo, y fija `due_at = loaned_at + 3 días` (CA-06.6, RN-4, Art. VIII).
+ * Test 4 of plan §3. The line freezes the name, reference and category name at the instant of the
+ * loan, and sets `due_at = loaned_at + 3 days` (CA-06.6, RN-4, Art. VIII).
  */
 
-it('congela los datos del equipo en el instante del préstamo', function () {
+it('freezes the equipment data at the instant of the loan', function () {
     $loanedAt = new DateTimeImmutable('2026-11-10T14:30:00', new DateTimeZone('UTC'));
 
     $line = LoanLine::forLoan(
@@ -26,7 +26,7 @@ it('congela los datos del equipo en el instante del préstamo', function () {
         ->and($line->categoryName())->toBe('Cámaras');
 });
 
-it('fija el vencimiento a tres días después del préstamo', function () {
+it('sets the due date to three days after the loan', function () {
     $loanedAt = new DateTimeImmutable('2026-11-10T14:30:00', new DateTimeZone('UTC'));
 
     $line = LoanLine::forLoan(1, 'Cámara', 'CAM-001', 'Cámaras', $loanedAt);
@@ -35,7 +35,7 @@ it('fija el vencimiento a tres días después del préstamo', function () {
         ->toBe('2026-11-13T14:30:00+00:00');
 });
 
-it('nace sin devolver', function () {
+it('is born not returned', function () {
     $line = LoanLine::forLoan(
         1,
         'Cámara',

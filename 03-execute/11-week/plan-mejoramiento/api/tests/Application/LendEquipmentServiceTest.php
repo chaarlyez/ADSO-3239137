@@ -17,8 +17,8 @@ use Tests\Support\InMemoryTeacherRepository;
 use Tests\Support\SnapshotTransactionManager;
 
 /**
- * HU-06 · Registrar un préstamo, el caso crítico (CA-06.2…06.6). Atomicidad, tope de 2 sin devolver,
- * sin vencidos para pedir, descuento de unidades y congelado. Todo con dobles en memoria.
+ * HU-06 · Register a loan, the critical case (CA-06.2…06.6). Atomicity, cap of 2 unreturned, no
+ * overdue items to borrow, unit decrement and freezing. All with in-memory doubles.
  */
 beforeEach(function (): void {
     $this->equipment = new InMemoryEquipmentRepository();
@@ -38,7 +38,7 @@ beforeEach(function (): void {
 
     $this->teacher = $this->teachers->save(new Teacher(null, 'Laura Gómez', '1075123456'));
 
-    // Siembra un equipo de la categoría 1 (Cámaras) con `total` unidades.
+    // Seeds an equipment item of category 1 (Cámaras) with `total` units.
     $this->seedEquipment = function (string $reference, int $total): Equipment {
         return $this->equipment->save(
             Equipment::create('Cámara Sony', Reference::fromInput($reference), 1, $total)
@@ -46,7 +46,7 @@ beforeEach(function (): void {
     };
 });
 
-it('registra el préstamo, descuenta una unidad y congela los datos del equipo', function (): void {
+it('registers the loan, decrements one unit and freezes the equipment data', function (): void {
     $equipment = ($this->seedEquipment)('cam-1', 2);
 
     $loan = $this->service->handle((int) $this->teacher->id(), 1, [(int) $equipment->id()]);
@@ -60,14 +60,14 @@ it('registra el préstamo, descuenta una unidad y congela los datos del equipo',
         ->and($line->categoryName())->toBe('Cámaras')
         ->and($line->dueAt()->format('c'))->toBe($this->clock->now()->add(new DateInterval('P3D'))->format('c'));
 
-    // La unidad quedó descontada en el catálogo.
+    // The unit was decremented in the catalog.
     expect($this->equipment->findActiveById((int) $equipment->id())->availableUnits())->toBe(1);
 });
 
-it('es atómico: si la segunda línea se queda sin unidades, no descuenta la primera ni registra nada', function (): void {
+it('is atomic: if the second line runs out of units, it neither decrements the first nor records anything', function (): void {
     $withStock = ($this->seedEquipment)('cam-1', 2);
     $empty = ($this->seedEquipment)('cam-2', 1);
-    $this->equipment->decrementAvailable((int) $empty->id()); // disponibles: 0
+    $this->equipment->decrementAvailable((int) $empty->id()); // available: 0
 
     expect(fn () => $this->service->handle(
         (int) $this->teacher->id(),
@@ -75,15 +75,15 @@ it('es atómico: si la segunda línea se queda sin unidades, no descuenta la pri
         [(int) $withStock->id(), (int) $empty->id()],
     ))->toThrow(ConflictException::class, 'No hay unidades disponibles');
 
-    // CA-06.3: la primera unidad vuelve a estar disponible y no quedó ningún préstamo.
+    // CA-06.3: the first unit is available again and no loan was left.
     expect($this->equipment->findActiveById((int) $withStock->id())->availableUnits())->toBe(2)
         ->and($this->loans->findById(1))->toBeNull()
         ->and($this->loans->countOpenLinesForTeacher((int) $this->teacher->id()))->toBe(0);
 });
 
-it('rechaza un único equipo sin unidades y no registra nada', function (): void {
+it('rejects a single equipment item with no units and records nothing', function (): void {
     $empty = ($this->seedEquipment)('cam-1', 1);
-    $this->equipment->decrementAvailable((int) $empty->id()); // disponibles: 0
+    $this->equipment->decrementAvailable((int) $empty->id()); // available: 0
 
     expect(fn () => $this->service->handle((int) $this->teacher->id(), 1, [(int) $empty->id()]))
         ->toThrow(ConflictException::class, 'No hay unidades disponibles');
@@ -91,11 +91,11 @@ it('rechaza un único equipo sin unidades y no registra nada', function (): void
     expect($this->loans->countOpenLinesForTeacher((int) $this->teacher->id()))->toBe(0);
 });
 
-it('no deja a un docente con más de dos equipos sin devolver', function (): void {
+it('does not leave a teacher with more than two unreturned items', function (): void {
     $this->service->handle((int) $this->teacher->id(), 1, [(int) ($this->seedEquipment)('cam-1', 5)->id()]);
     $this->service->handle((int) $this->teacher->id(), 1, [(int) ($this->seedEquipment)('cam-2', 5)->id()]);
 
-    // Ya tiene 2 sin devolver; un tercero rompe el tope (CA-06.4, 422 con el conteo actual).
+    // Already has 2 unreturned; a third breaks the cap (CA-06.4, 422 with the current count).
     expect(fn () => $this->service->handle(
         (int) $this->teacher->id(),
         1,
@@ -103,10 +103,10 @@ it('no deja a un docente con más de dos equipos sin devolver', function (): voi
     ))->toThrow(ValidationException::class, 'no puede tener más de 2 equipos sin devolver');
 });
 
-it('no deja pedir a un docente con algún equipo vencido', function (): void {
+it('does not let a teacher with some overdue item borrow', function (): void {
     $this->service->handle((int) $this->teacher->id(), 1, [(int) ($this->seedEquipment)('cam-1', 5)->id()]);
 
-    // Pasan 4 días: la línea queda vencida (plazo de 3). Pedir otro se rechaza (CA-06.5, 409).
+    // 4 days pass: the line becomes overdue (3-day term). Borrowing another is rejected (CA-06.5, 409).
     $this->clock->advance('P4D');
 
     expect(fn () => $this->service->handle(
@@ -116,7 +116,7 @@ it('no deja pedir a un docente con algún equipo vencido', function (): void {
     ))->toThrow(ConflictException::class, 'vencidos');
 });
 
-it('rechaza repetir el mismo equipo en un préstamo', function (): void {
+it('rejects repeating the same equipment in a loan', function (): void {
     $equipment = ($this->seedEquipment)('cam-1', 5);
 
     expect(fn () => $this->service->handle(
@@ -126,7 +126,7 @@ it('rechaza repetir el mismo equipo en un préstamo', function (): void {
     ))->toThrow(ValidationException::class, 'No se puede repetir el mismo equipo');
 });
 
-it('rechaza un docente inexistente', function (): void {
+it('rejects a nonexistent teacher', function (): void {
     $equipment = ($this->seedEquipment)('cam-1', 5);
 
     expect(fn () => $this->service->handle(999, 1, [(int) $equipment->id()]))
